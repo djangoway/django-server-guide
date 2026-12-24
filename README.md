@@ -1,3 +1,3 @@
 # django-server-guide
 
-[Server Provisioning](/server-provisioning)
+[Server Provisioning](./server-provisioning)
