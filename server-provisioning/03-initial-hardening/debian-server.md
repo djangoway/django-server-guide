@@ -10,11 +10,11 @@ Bu kılavuz, yeni açılmış ve içine Debian kurulmuş bir sunucuya ilk erişi
   - [1.1. Sanal Konsol (Web Konsol / VNC) ile Erişim](#11-sanal-konsol-web-konsol--vnc-ile-erişim)
   - [1.2. Doğrudan SSH ile Erişim](#12-doğrudan-ssh-ile-erişim)
   - [1.3. İlk Bağlantıda Parmak İzi (Host Key) Doğrulama](#13-i̇lk-bağlantıda-parmak-i̇zi-host-key-doğrulama)
-- [2. Sistemi Güncelleme]()
-  - [2.1. `apt upgrade` ve `apt full-upgrade` Farkı]()
-  - [2.2. Paket Listesi, Simülasyon ve Yükseltme]()
-  - [2.3. Kalan Güncellemeler ve Temizlik]()
-  - [2.4. Yeniden Başlatma ve Son Kontrol]()
+- [2. Sistemi Güncelleme](#2-sistemi-güncelleme)
+  - [2.1. `apt upgrade` ve `apt full-upgrade` Farkı](#21-apt-upgrade-ve-apt-full-upgrade-farkı)
+  - [2.2. Paket Listesi, Simülasyon ve Yükseltme](#22-paket-listesi-simülasyon-ve-yükseltme)
+  - [2.3. Kalan Güncellemeler ve Temizlik](#23-kalan-güncellemeler-ve-temizlik)
+  - [2.4. Yeniden Başlatma ve Son Kontrol](#24-yeniden-başlatma-ve-son-kontrol)
 
 ## 1. Debian Sunucuya İlk Erişim
 
