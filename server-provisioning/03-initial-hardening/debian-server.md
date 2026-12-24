@@ -6,6 +6,11 @@ Bu kılavuz, yeni açılmış ve içine Debian kurulmuş bir sunucuya ilk erişi
 - Düzeni tutarlı biçimde güncellemek
 - Yetkili bir kullanıcı açmak ve geçersöz yerine Ed25519 SSH anahtarı ile "kök (root) ve geçersöz girişini kapatarak" sertleştirilmiş erişime geçmek
 
+- [1. Debian Sunucuya İlk Erişim](#1-debian-sunucuya-i̇lk-erişim)
+  - [1.1. Sanal Konsol (Web Konsol / VNC) ile Erişim](#11-sanal-konsol-web-konsol--vnc-ile-erişim)
+  - [1.2. Doğrudan SSH ile Erişim](#12-doğrudan-ssh-ile-erişim)
+  - [1.3. İlk Bağlantıda Parmak İzi (Host Key) Doğrulama](#13-i̇lk-bağlantıda-parmak-i̇zi-host-key-doğrulama)
+
 ## 1. Debian Sunucuya İlk Erişim
 
 Yeni açılmış bir Debian sunucuya ilk bağlantı, hizmet sağlayıcının sunduğu erişim kanalına göre iki yolla kurulur: 
@@ -29,11 +34,11 @@ Hizmet sağlayıcı panelinde ağ ve SSH ayarlarından bağımsız çalışan bi
 Kendi bilgisayarınızda bir uçbirim açın (Linux/macOS için **Terminal**, Windows için **PowerShell** veya **Windows Terminal**) ve aşağıdaki komutu çalıştırın:
 
 ```bash
-ssh root@SUNUCU_IP_ADRESI
+ssh root@SUNUCU_IP_ADRESI -p 22
 ```
 
 * `root` dışında bir kullanıcı verildiyse komutun başını o kullanıcı adıyla değiştirin.
-* Standart `22` portu dışında özel bir port tanımlandıysa `-p PORT_NUMARASI` parametresini ekleyin: `ssh -p PORT_NUMARASI root@SUNUCU_IP_ADRESI`.
+* Standart `22` portu dışında özel bir port tanımlandıysa `-p PORT_NUMARASI` parametresini ekleyin: `ssh root@SUNUCU_IP_ADRESI -p PORT_NUMARASI`.
 
 ### 1.3. İlk Bağlantıda Parmak İzi (Host Key) Doğrulama
 
