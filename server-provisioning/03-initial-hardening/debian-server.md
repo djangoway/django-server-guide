@@ -10,6 +10,11 @@ Bu kılavuz, yeni açılmış ve içine Debian kurulmuş bir sunucuya ilk erişi
   - [1.1. Sanal Konsol (Web Konsol / VNC) ile Erişim](#11-sanal-konsol-web-konsol--vnc-ile-erişim)
   - [1.2. Doğrudan SSH ile Erişim](#12-doğrudan-ssh-ile-erişim)
   - [1.3. İlk Bağlantıda Parmak İzi (Host Key) Doğrulama](#13-i̇lk-bağlantıda-parmak-i̇zi-host-key-doğrulama)
+- [2. Sistemi Güncelleme]()
+  - [2.1. `apt upgrade` ve `apt full-upgrade` Farkı]()
+  - [2.2. Paket Listesi, Simülasyon ve Yükseltme]()
+  - [2.3. Kalan Güncellemeler ve Temizlik]()
+  - [2.4. Yeniden Başlatma ve Son Kontrol]()
 
 ## 1. Debian Sunucuya İlk Erişim
 
@@ -55,3 +60,82 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 * **Doğrulama:** Bağlantı kurulduğunda `root@srv:~#` benzeri bir komut satırına düşersiniz.
 
 > **Uyarı:** İleride aynı sunucuya bağlanırken `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` uyarısı alırsanız devam etmeyin. Sunucuyu siz yeniden kurmadıysanız bu durum bir IP çakışmasına veya araya girme (MiTM) saldırısına işaret edebilir; önce sağlayıcı panelinden sunucunun yeniden kurulup kurulmadığını ve güncel parmak izini doğrulayın.
+
+## 2. Sistemi Güncelleme
+
+İlk girişten sonra yapılan en temel iş, paket listelerini tazelemek ve düzeni tutarlı biçimde güncel tutmaktır. Aşağıdaki akışta `sudo` öneki `root` olmayan kullanıcılar içindir; doğrudan `root` oturumundaysanız `sudo` olmadan çalıştırabilirsiniz.
+
+### 2.1. `apt upgrade` ve `apt full-upgrade` Farkı
+
+* **`apt upgrade`:** Yalnızca kurulu paketlerin yeni sürümlerini yükler. Bağımlılık değişimi, yeni paket kurulumu veya çakışan eski bir paketin kaldırılması gerekiyorsa bu paketleri tutar (`kept back`).
+* **`apt full-upgrade`:** Bağımlılık değişikliklerini çözerek gerekli yeni paketleri kurar ve artık çakışan veya gereksiz kalan paketleri kaldırır. Temiz kurulumlarda ve dağıtım içi tutarlılıkta tercih edilir.
+
+Komutları `&&` ile tek satıra yığmak yerine ayrı çalıştırmak, depo güncellemesi mi yoksa yükseltme mi takılıyor net görmenizi sağlar.
+
+### 2.2. Paket Listesi, Simülasyon ve Yükseltme
+
+1. Depo listelerini güncelleyin:
+```bash
+apt update
+```
+
+* **Doğrulama:** `Err:` satırı olmadan `Reading package lists... Done` çıktısını görün.
+
+
+2. Simülasyon (`-s`) ile neyin kurulup neyin kaldırılacağını görün:
+```bash
+apt full-upgrade -s
+```
+
+
+* **Doğrulama:** `Remv` satırlarını inceleyin; tanımadığınız veya kritik bir servis paketi görünmüyorsa sonraki adıma geçin.
+
+
+3. Yükseltmeyi uygulayın:
+```bash
+apt full-upgrade
+```
+
+
+* **Doğrulama:** İşlem bittikten sonra `systemctl --failed` çıktısında başarısız birim olmamalıdır.
+
+
+
+> **Not:** `-y` bayrağı, paket yöneticisinin kaldırma kararlarını sormadan onaylar. Yeni açılmış bir VPS'te hızlıca ilerlerken kullanılabilir; ancak çalışan servislerin olduğu makinelerde önce `-s` veya onaylı çalıştırma tercih edilmelidir.
+
+### 2.3. Kalan Güncellemeler ve Temizlik
+
+Güncellenebilir paket kalıp kalmadığını denetleyin:
+
+```bash
+apt list --upgradable
+```
+
+* **Doğrulama:** Çıktının boş (veya yalnızca başlık satırı) olması sistemin güncel olduğunu gösterir.
+
+Artık gerekmeyen paketleri ve eski önbelleği temizleyin:
+
+```bash
+apt autoremove --purge
+apt autoclean
+```
+
+* **Doğrulama:** `autoremove` listesinde bilerek tuttuğunuz bir paket olmadığını kontrol edin; `autoclean` yalnızca artık depoda bulunmayan eski `.deb` dosyalarını siler.
+
+> **Uyarı:** `--purge` parametresi kaldırılan paketlerin `/etc` altındaki yapılandırma dosyalarını da siler; ileride aynı paketi geri kurarsanız eski ayarlarınız gelmez.
+
+### 2.4. Yeniden Başlatma ve Son Kontrol
+
+Çekirdek veya kritik sistem kütüphaneleri güncellendiyse yeniden başlatma gerekip gerekmediğini kontrol edin:
+
+```bash
+ls -la /var/run/reboot-required 2>/dev/null || echo "Yeniden başlatma zorunlu görünmüyor"
+```
+
+Gerekliyse veya temiz bir başlangıç istiyorsanız (paneldeki sanal konsolun hazır olduğundan emin olarak):
+
+```bash
+reboot
+```
+
+* **Doğrulama:** Sunucu açıldıktan sonra yeniden bağlanıp `uptime` ile açılış süresini, `systemctl --failed` ile servis durumunu kontrol edin.
