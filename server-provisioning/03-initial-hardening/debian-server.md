@@ -20,7 +20,7 @@ Hizmet sağlayıcı panelinde ağ ve SSH ayarlarından bağımsız çalışan bi
 2. Kullanıcı adı istendiğinde `root` yazın. Sağlayıcı `root` yerine başka bir ilk kullanıcı tanımladıysa (`debian`, `admin` vb.) o adı kullanın.
 3. İstenen alana sağlayıcının verdiği ilk **geçersözü** girin. Ekranda yıldız yıldız görünmesi veya hiçbir yazı damgası görünmemesi beklenen bir durumdur; siz yazmayı sürdürüp **Enter** tuşuna basın.
 
-* **Doğrulama:** Kısa bir düzen bilgisinin ardından komut satırının `root@srv:~#` (veya farklı bir kullanıcıyla girdiyseniz `kullanici@srv:~$`) biçimine döndüğünü görün.
+* **Doğrulama:** Ekrana basılmış kısa bir düzen bilgisi ardından komut satırının `root@srv:~#` (veya farklı bir kullanıcıyla girdiyseniz `kullanici@srv:~$`) biçimine sizi beklediğini görün.
 
 > **Not:** Sanal konsol özellikle kurtarma işlemleri için kritiktir; ancak kopyala-yapıştır desteği sınırlı olduğundan, ilk kontrolün ardından günlük işlere ve sertleştirme adımlarına doğrudan SSH üzerinden devam etmek daha verimlidir.
 
@@ -30,7 +30,6 @@ Kendi bilgisayarınızda bir uçbirim açın (Linux/macOS için **Terminal**, Wi
 
 ```bash
 ssh root@SUNUCU_IP_ADRESI
-
 ```
 
 * `root` dışında bir kullanıcı verildiyse komutun başını o kullanıcı adıyla değiştirin.
@@ -44,7 +43,6 @@ Sunucuya ilk kez SSH ile bağlanırken uçbirim buna benzer bir uyarı gösterir
 The authenticity of host 'SUNUCU_IP_ADRESI' can't be established.
 ED25519 key fingerprint is SHA256:...
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
-
 ```
 
 * **Ne yapmalı?** Sağlayıcı panelinde veya kurulum e-postasında sunucunun **SHA256** anahtar parmak izi veriliyorsa ekrandaki değerle birebir eşleştiğini kontrol edin. Değer verilmiyorsa ve IP adresinin doğruluğundan eminseniz `yes` yazıp **Enter** tuşuna basın.
