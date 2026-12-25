@@ -1,20 +1,3 @@
-Bu kılavuzu yalnızca komutların sıralandığı bir kurulum tarifi olmaktan çıkarıp Debian sunucusunu anlayarak yönetmeyi öğreten, resmi kaynaklarla doğrulanabilir bir teknik başvuruya dönüştürelim.
-
-Önemli bir teknik ayrımı başlangıçta netleştireceğim: Debian'ın resmi belgelerinde `apt upgrade` ile `apt-get upgrade` aynı davranışa sahip değildir. İlki gerektiğinde yeni bağımlılıklar kurabilirken ikincisi kurmaz. Bu ayrım, kılavuzun doğruluğu açısından temel önemdedir.
-
-Aşağıdaki sürümde önceki sınırımızı koruyorum: İlk erişim, SSH sunucu kimliğinin doğrulanması, mevcut Debian sürümünün güncellenmesi ve son kontroller. Yeni kullanıcı oluşturma, SSH erişimini sertleştirme ve sonraki sunucu yapılandırmalarına geçmiyorum.
-
-Öğretim yaklaşımını da dört ilkeye dayandırıyorum:
-
-* **Önce neden, sonra nasıl:** Okuyucu komutun amacını öğrenir.
-* **Küçük ve doğrulanabilir adımlar:** Her önemli işlemden sonra sonuç kontrol edilir.
-* **Hata üzerinden öğrenme:** Normal ve beklenmeyen durumlar ayrılır.
-* **Bilgiyi geri çağırma:** Okuyucu, sonraki adımı görmeden önce ne yapılacağını düşünür.
-
-Bu son yaklaşım, adım adım çözümlü örneklerle birlikte kullanılan hatırlama alıştırmalarının öğrenmeye katkısını inceleyen araştırmalarla da destekleniyor.
-
----
-
 # DJANGOWAY: Django Server Guide
 ## Debian Sunucu: İlk Erişim ve Güvenli Sistem Güncellemesi
 
