@@ -1,3 +1,4 @@
+# DJANGOWAY: Django Server Guide
 # Debian Sunucu
 
 Bu kılavuz, yeni açılmış ve içine Debian kurulmuş bir sunucuya ilk erişim aşamalarını ve ilk yapılması gerekenleri adım adım ele alıp anlatır. Temelde şunlar yapılır:
