@@ -62,16 +62,27 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 > **Uyarı:** İleride aynı sunucuya bağlanırken `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` uyarısı alırsanız devam etmeyin. Sunucuyu siz yeniden kurmadıysanız bu durum bir IP çakışmasına veya araya girme (MiTM) saldırısına işaret edebilir; önce sağlayıcı panelinden sunucunun yeniden kurulup kurulmadığını ve güncel parmak izini doğrulayın.
 
-## 2. Sistemi Güncelleme
+## 2. Debian İşletim Sistemi Güncelleme
 
 İlk girişten sonra yapılan en temel iş, paket listelerini tazelemek ve düzeni tutarlı biçimde güncel tutmaktır. Aşağıdaki akışta `sudo` öneki `root` olmayan kullanıcılar içindir; doğrudan `root` oturumundaysanız `sudo` olmadan çalıştırabilirsiniz.
 
 ### 2.1. `apt upgrade` ve `apt full-upgrade` Farkı
 
-* **`apt upgrade`:** Yalnızca kurulu paketlerin yeni sürümlerini yükler. Bağımlılık değişimi, yeni paket kurulumu veya çakışan eski bir paketin kaldırılması gerekiyorsa bu paketleri tutar (`kept back`).
-* **`apt full-upgrade`:** Bağımlılık değişikliklerini çözerek gerekli yeni paketleri kurar ve artık çakışan veya gereksiz kalan paketleri kaldırır. Temiz kurulumlarda ve dağıtım içi tutarlılıkta tercih edilir.
+* **`apt upgrade`:** Yalnızca kurulu paketlerin yeni sürümlerini yükler. Bağımlılık değişimi, yeni paket kurulumu veya çakışan eski bir paketin kaldırılması gerekiyorsa bu paketleri tutar (`kept back`). Varsayılan olarak yeni bağımlılık paketlerinin kurulmasına izin verir ancak hiçbir paketi kaldırmaz (--without-new-pkgs bayrağı eklendiğinde yeni paket kurulumu da engellenir).
+* **`apt full-upgrade`:** Bağımlılık değişikliklerini çözerek gerekli yeni paketleri kurar ve artık çakışan veya gereksiz kalan paketleri kaldırır. Temiz kurulumlarda ve dağıtım içi tutarlılıkta tercih edilir. Bağımlılık çakışmalarını çözmek için gerekli olduğunda mevcut paketleri kaldırabilir.
 
 Komutları `&&` ile tek satıra yığmak yerine ayrı çalıştırmak, depo güncellemesi mi yoksa yükseltme mi takılıyor net görmenizi sağlar.
+
+#### Önerilen İki Aşamalı Yaklaşım (Çakışma ve Disk Alanı İçin)
+
+Doğrudan tam yükseltme (`full-upgrade`) çalıştırmak bazı durumlarda saklamak isteyeceğin çok sayıda paketi kaldırabilir. Paket çakışmalarını azaltmak veya sistemde disk alanı daraldığında kademeli ilerlemek için önce minimal yükseltme yap, ardından tam yükseltmeye geç:
+
+```bash
+apt upgrade --without-new-pkgs
+```
+
+- Bu komut, yeni paket kurmadan veya mevcut paketleri kaldırmadan yalnızca doğrudan yükseltilebilen paketleri günceller.
+- Sistemde `apt-listchanges` kuruluysa ve varsayılan ayarlarıyla çalışıyorsa, paketler indirildikten sonra yükseltilen paketlere dair önemli notlar sayfalayıcı ekranda gösterilir. Okuduktan sonra q tuşuna basarak sayfalayıcıdan çık ve yükseltmenin devam etmesini sağla.
 
 ### 2.2. Paket Listesi, Simülasyon ve Yükseltme
 
