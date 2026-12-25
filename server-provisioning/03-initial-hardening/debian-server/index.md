@@ -224,20 +224,18 @@ IP adresini, portu ve sanal konsolda seçtiğiniz sunucuyu yeniden kontrol edin.
 
 #### 1.3.4. Bağlantıyı doğrulayın
 
-Giriş tamamlandıktan sonra:
+SSH ile kendi bilgisayarınızdan giriş tamamlandıktan sonra şu komutları işletin:
 
 ```bash
 whoami
 hostname
 ```
 
-komutlarını çalıştırın.
+Bu yoklamalar hangi kullanıcı ve sistem adıyla çalıştığınızı gösterir. SSH host key doğrulamasının yerine geçmez.
 
-Bu kontroller hangi kullanıcı ve sistem adıyla çalıştığınızı gösterir. SSH host key doğrulamasının yerine geçmez.
+#### 1.3.5. Sunucu anahtarı sonradan değişir ise
 
-#### 1.3.5. Sunucu anahtarı sonradan değişirse
-
-Aşağıdaki uyarıyla karşılaşabilirsiniz:
+Bir olasılık aşağıdaki uyarıyla karşılaşabilirsiniz:
 
 ```text
 WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
@@ -808,19 +806,3 @@ Bir komutun başarılı şekilde tamamlanması, yapılan değişikliğin doğru 
 Bu bölüm burada sona eriyor.
 
 ---
-
-### Editoryal ve teknik değerlendirmem
-
-Bu sürüm, önceki rehbere göre önemli bir ilerleme sağlıyor:
-
-* `apt` ile `apt-get` arasındaki kritik davranış farkını açıklıyor.
-* Parametreleri ezberletmek yerine kullanım amaçlarına bağlıyor.
-* Simülasyon ve gerçek işlem ayrımını güçlendiriyor.
-* Paket kaldırma kararlarını görünür hâle getiriyor.
-* İlk kez sunucu yöneten okuyucu için komutların anlamını açıklıyor.
-* Deneyimli okuyucuya `--no-remove`, `--with-new-pkgs` ve `apt-get check` gibi seçeneklerin hangi karar noktalarında değerli olduğunu gösteriyor.
-* Resmi kaynakları doğrudan erişilebilir tutuyor.
-
-Ancak yayımlamadan önce özellikle bir son teknik doğrulama daha yapardım: Debian Trixie üzerinde kullanılan APT sürümünde her önerilen seçenek birleşiminin davranışını, örnek bir temiz kurulum üzerinde sınamak. Böylece yalnızca belgelerle desteklenen değil, uygulamalı olarak da doğrulanmış bir rehber elde edilir.
-
-Bu sürümdeki en önemli değişiklik, okuyucunun komutları kopyalayan biri olmaktan çıkıp neden o komutu seçtiğini açıklayabilen biri hâline gelmesini hedeflememizdir.
