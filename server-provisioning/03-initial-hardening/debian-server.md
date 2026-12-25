@@ -11,7 +11,7 @@ Bu kılavuz, yeni açılmış ve içine Debian kurulmuş bir sunucuya ilk erişi
   - [1.1. Sanal Konsol (Web Konsol / VNC) ile Erişim](#11-sanal-konsol-web-konsol--vnc-ile-erişim)
   - [1.2. Doğrudan SSH ile Erişim](#12-doğrudan-ssh-ile-erişim)
   - [1.3. İlk Bağlantıda Parmak İzi (Host Key) Doğrulama](#13-i̇lk-bağlantıda-parmak-i̇zi-host-key-doğrulama)
-- [2. Sistemi Güncelleme](#2-sistemi-güncelleme)
+- [2. Debian İşletim Düzenini Güncelleme](#2-debian-i̇şletim-duzenini-güncelleme)
   - [2.1. `apt upgrade` ve `apt full-upgrade` Farkı](#21-apt-upgrade-ve-apt-full-upgrade-farkı)
   - [2.2. Paket Listesi, Simülasyon ve Yükseltme](#22-paket-listesi-simülasyon-ve-yükseltme)
   - [2.3. Kalan Güncellemeler ve Temizlik](#23-kalan-güncellemeler-ve-temizlik)
@@ -48,21 +48,163 @@ ssh root@SUNUCU_IP_ADRESI -p 22
 
 ### 1.3. İlk Bağlantıda Parmak İzi (Host Key) Doğrulama
 
-Sunucuya ilk kez SSH ile bağlanırken uçbirim buna benzer bir uyarı gösterir:
+Sunucuya SSH üzerinden ilk kez bağlanırken SSH istemcisi, bağlanılan sunucunun kimliğini henüz tanımadığı için aşağıdakine benzer bir uyarı gösterir:
 
 ```text
 The authenticity of host 'SUNUCU_IP_ADRESI' can't be established.
 ED25519 key fingerprint is SHA256:...
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
+Bu uyarı normaldir. SSH istemcisinin sunucunun açık anahtarını henüz güvenilir olarak kaydetmediğini belirtir. Ancak bağlantıyı kabul etmeden önce gösterilen parmak izinin gerçekten sunucunuza ait olduğunu doğrulamanız gerekir.
 
-* **Ne yapmalı?** Sağlayıcı panelinde veya kurulum e-postasında sunucunun **SHA256** anahtar parmak izi veriliyorsa ekrandaki değerle birebir eşleştiğini kontrol edin. Değer verilmiyorsa ve IP adresinin doğruluğundan eminseniz `yes` yazıp **Enter** tuşuna basın.
-* Ardından verilen geçersözü girin. Yazarken ekranda karakter görünmemesi normaldir.
-* **Doğrulama:** Bağlantı kurulduğunda `root@srv:~#` benzeri bir komut satırına düşersiniz.
+### 1.3.1. SSH bağlantısını bekletin
 
-> **Uyarı:** İleride aynı sunucuya bağlanırken `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` uyarısı alırsanız devam etmeyin. Sunucuyu siz yeniden kurmadıysanız bu durum bir IP çakışmasına veya araya girme (MiTM) saldırısına işaret edebilir; önce sağlayıcı panelinden sunucunun yeniden kurulup kurulmadığını ve güncel parmak izini doğrulayın.
+Kendi bilgisayarınızda aşağıdaki komutu çalıştırdığınızı varsayalım:
 
-## 2. Debian İşletim Sistemi Güncelleme
+```bash
+ssh root@SUNUCU_IP_ADRESI -p 22
+```
+SSH istemcisi parmak izi doğrulama ekranını gösterdiğinde henüz `yes` yazmayın.
+
+Bu terminal penceresini açık bırakın.
+
+### 1.3.2. Sunucunun gerçek parmak izini öğrenin
+
+Parmak izini öğrenmek için SSH bağlantısından bağımsız, güvenilir bir erişim kanalı kullanmanız gerekir.
+
+#### Yöntem A: Hizmet sağlayıcı panelinden doğrulama
+
+- Hizmet sağlayıcınızın yönetim paneline giriş yapın.
+- İlgili sunucuyu seçin.
+- Sunucu ayrıntıları, güvenlik veya SSH anahtarlarıyla ilgili bölümleri inceleyin.
+- Sunucunun SSH host key fingerprint bilgisinin bulunup bulunmadığını kontrol edin.
+- ED25519 anahtarına ait SHA256 parmak izi sunuluyorsa bu değeri not edin.
+
+**Dikkat:** Panelde gördüğünüz SSH anahtarı, sunucuya giriş yapmak için hesabınıza eklediğiniz kullanıcı anahtarı olabilir. Bu anahtar, sunucunun kimliğini doğrulamak için kullanılan SSH host key ile aynı değildir.
+
+Sağlayıcı sunucunun host key parmak izini göstermiyorsa aşağıdaki yöntemi kullanın.
+
+#### Yöntem B: Sanal konsol üzerinden doğrulama
+
+- Hizmet sağlayıcınızın yönetim paneline giriş yapın.
+- İlgili Debian sunucusunu seçin.
+- Console, Web Console, VNC veya Serial Console adıyla sunulan konsolu açın.
+- Sağlayıcının verdiği kullanıcı bilgileriyle oturum açın.
+- Komut satırına aşağıdaki komutu yazın:
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+Komut aşağıdakine benzer bir çıktı üretir:
+```bash
+256 SHA256:ORNEK_PARMAK_IZI root@srv (ED25519)
+```
+Buradaki:
+
+- **256:** Anahtarın bit uzunluğudur.
+- **SHA256:...:** Karşılaştırmanız gereken parmak izidir.
+- **(ED25519):** Anahtarın türünü belirtir.
+
+Komut dosyayı bulamıyorsa sunucuda ED25519 host key bulunmayabilir. Bu durumda SSH istemcisinin sunduğu anahtar türünü ve sunucunun SSH yapılandırmasını ayrıca incelemek gerekir. Doğrulanmamış bir parmak izini kabul etmeyin.
+
+### 1.3.3. Parmak izlerini karşılaştırın
+
+Şimdi iki ayrı yerde parmak izi bulunuyor:
+
+1. Kendi bilgisayarınızda SSH bağlantısı sırasında gösterilen parmak izi.
+2. Hizmet sağlayıcının güvenilir panelinden veya sunucunun sanal konsolundan öğrendiğiniz parmak izi.
+
+Her iki değerin de aynı anahtar türüne, yani bu örnekte ED25519'e ait olduğundan emin olun.
+
+**SHA256:** ile başlayan değerleri karşılaştırın.
+
+**Değerler eşleşiyorsa:**
+
+Kendi bilgisayarınızdaki SSH terminaline dönün ve:
+```bash
+yes
+```
+Yazarak **Enter** tuşuna basın.
+
+SSH istemcisi sunucunun açık anahtarını yerel known_hosts kayıtlarına ekler.
+
+Ardından sunucunun istediği kimlik doğrulama işlemini tamamlayın.
+
+**Değerler eşleşmiyorsa:**
+
+1. yes yazmayın.
+2. SSH bağlantısını sonlandırın.
+3. Bağlanmaya çalıştığınız IP adresini ve port numarasını kontrol edin.
+4. Sanal konsolda doğru sunucunun açık olduğundan emin olun.
+5. Parmak izini yeniden alın ve karşılaştırın.
+
+Farklılığın nedenini belirlemeden bağlantıyı kabul etmeyin.
+
+### 1.3.4. Bağlantının başarılı olduğunu doğrulayın
+
+Parmak izi doğrulandıktan ve giriş işlemi tamamlandıktan sonra aşağıdakine benzer bir komut satırı görmelisiniz:
+```bash
+root@srv:~#
+```
+Root dışında bir kullanıcıyla bağlandıysanız:
+```bash
+kullanici@srv:~$
+```
+Gibi bir komut satırı görebilirsiniz.
+
+Bağlandığınız sistemin adını kontrol etmek için uzak Debian sunucusunda:
+```bash
+hostname
+```
+Komutunu çalıştırın.
+
+Ardından mevcut kullanıcıyı görüntüleyin:
+```bash
+whoami
+```
+Bu kontroller, hangi sistemde ve hangi kullanıcı hesabıyla işlem yaptığınızı anlamanıza yardımcı olur. Sunucunun kriptografik kimlik doğrulamasının yerine geçmez.
+
+### 1.3.5. Sonraki bağlantılarda parmak izi değişirse
+
+Daha önce bağlandığınız sunucuya yeniden erişmeye çalışırken aşağıdaki uyarıyla karşılaşabilirsiniz:
+```bash
+WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
+```
+Bu uyarı, SSH istemcisinin daha önce kaydettiği sunucu anahtarıyla yeni bağlantıda sunulan anahtarın uyuşmadığını gösterir.
+
+Sunucunun yeniden kurulması veya SSH host key anahtarlarının değiştirilmesi buna neden olabilir. Ancak güvenlik riski ihtimali de değerlendirilmelidir.
+
+**Ne yapmalı?**
+
+1. Bağlantıyı kabul etmeyin.
+2. Sunucunun yeniden kurulup kurulmadığını kontrol edin.
+3. Hizmet sağlayıcının güvenilir sanal konsolundan güncel parmak izini yeniden alın.
+4. Yeni parmak izinin gerçekten sunucunuza ait olduğunu doğrulayın.
+
+Anahtar değişikliğinin meşru olduğu doğrulandıysa kendi bilgisayarınızda eski kaydı kaldırabilirsiniz:
+```bash
+ssh-keygen -R SUNUCU_IP_ADRESI
+```
+SSH bağlantısında standart dışı bir port kullanıyorsanız:
+```bash
+ssh-keygen -R "[SUNUCU_IP_ADRESI]:PORT_NUMARASI"
+```
+Ardından yeniden bağlanın:
+```bash
+ssh root@SUNUCU_IP_ADRESI -p 22
+```
+Yeni parmak izini tekrar karşılaştırın ve yalnızca eşleşiyorsa bağlantıyı kabul edin.
+
+**Önemli:** ssh-keygen -R komutu güvenlik uyarısını çözmek için rastgele kullanılmamalıdır. Önce anahtar değişikliğinin nedeni doğrulanmalıdır.
+**Önemli:** Sunucunun IP adresini doğru bilmek, bağlandığınız işletim düzeninin kimliğinin doğrulandığı anlamına gelmez. Parmak izi doğrulanamıyorsa bağlantının güvenilirliği henüz teyit edilmemiştir.
+
+Bağlantı kabul edildiğinde sunucunun açık anahtarı istemcinin known_hosts dosyasına kaydedilir.
+
+**Doğrulama:** Başarılı kimlik doğrulamasının ardından `root@srv:~#` veya kullanılan hesaba uygun bir komut satırı görünmelidir.
+
+**Uyarı:** Sonraki bağlantılarda WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! uyarısıyla karşılaşırsanız bağlantıya devam etmeyin. Bu durum sunucunun yeniden kurulmasından veya SSH anahtarlarının değişmesinden kaynaklanabileceği gibi araya girme (MiTM) saldırısı olan güvenlik sorununa da işaret edebilir. Güncel parmak izini güvenilir bir kanaldan doğrulamadan eski kaydı silmeyin.
+
+
+## 2. Debian İşletim Düzenini Güncelleme
 
 İlk girişten sonra yapılan en temel iş, paket listelerini tazelemek ve düzeni tutarlı biçimde güncel tutmaktır. Aşağıdaki akışta `sudo` öneki `root` olmayan kullanıcılar içindir; doğrudan `root` oturumundaysanız `sudo` olmadan çalıştırabilirsiniz.
 
