@@ -1,21 +1,19 @@
 # DJANGOWAY: Django Server Guide
 ## Debian Sunucu: İlk Erişim ve Güvenli Sistem Güncellemesi
 
-* **Hedef ortam:** Yeni kurulmuş Debian 13 (Trixie) sunucusu
-* **Hedef okuyucu:** İlk sunucusunu yöneten geliştiriciler ve deneyimli sistem yöneticileri
-* **Kapsam:** İlk bağlantı, sunucu kimliği, paket yönetimi, güncelleme, temizlik ve yeniden başlatma
-* **Temel kaynak:** Debian'ın resmi APT belgeleri
+* **Amaçlanmış ortam:** Yeni kurulmuş Debian 13 (Trixie) sunucusu
+* **Amaçlanmış okuyucu:** İlk sunucusunu yöneten geliştiriciler ve deneyimli sistem yöneticileri
+* **Amaçlanmış kapsam:** İlk bağlantı, sunucu kimliği, paket yönetimi, güncelleme, temizlik ve yeniden başlatma
+* **Amaçlanmış temel kaynak:** Debian'ın resmi APT belgeleri
 
-### Bu bölümün sonunda ne öğreneceksiniz?
-
-Bu kılavuzu tamamladığınızda:
+### Kılavuzun bu bölümü sonunda ne öğrenmiş olacaksınız?
 
 * Debian sunucusuna güvenli biçimde bağlanabileceksiniz.
 * SSH sunucusunun kimliğini doğrulayabileceksiniz.
 * Kurulu Debian sürümünü ve paket kaynaklarını inceleyebileceksiniz.
 * `apt`, `apt-get` ve `dpkg` arasındaki temel ilişkiyi anlayabileceksiniz.
 * Bir yükseltmenin neleri değiştireceğini önceden değerlendirebileceksiniz.
-* Gereksiz paketleri kontrollü biçimde temizleyebileceksiniz.
+* Gereksiz paketleri denetleye denetleye silebileceksiniz.
 * Yeniden başlatma gereksinimini değerlendirebilecek ve temel sistem kontrollerini yapabileceksiniz.
 
 Bu bölümün amacı yalnızca güncelleme komutlarını çalıştırmanız değildir. Bir komutu neden seçtiğinizi ve hangi durumda çalıştırmamanız gerektiğini de bilmenizdir.
@@ -38,24 +36,22 @@ Aşağıdaki bilgilere sahip olmalısınız:
 İki ortam kullanacağız.
 
 * **Yerel bilgisayar:** Kendi bilgisayarınızdır. SSH bağlantısını buradan başlatırsınız.
-* **Uzak sunucu:** Debian kurulu makinedir. Paket yönetimi ve sistem kontrolleri burada yapılır.
+* **Uzak sunucu:** Debian kurulu bilgisayardır. Paket yönetimi ve sistem kontrolleri burada yapılır.
 
 Komut örneklerinde:
 
-* `$` normal kullanıcıyı,
-* `#` root kullanıcısını
+* `$` normal kullanıcıyı belirtir.
+* `#` root kullanıcısını belirtir.
 
-temsil edebilir. Bunlar komutun bir parçası değildir.
+Bunlar komutun bir parçası değildir. Kılavuzda komutların başına bu işaretleri eklemeyeceğiz.
 
-Rehberde komutların başına bu işaretleri eklemeyeceğiz.
-
-Root oturumunda olduğunuz varsayılan komutların, yetkili normal kullanıcı tarafından çalıştırılması gerektiğinde başına `sudo` eklenebilir.
+Root (kök) oturumunda olduğunuz varsayılan komutların, yetkili normal kullanıcı tarafından çalıştırılması gerektiğinde başına `sudo` eklenebilir.
 
 ---
 
 ## 1. Debian Sunucuya İlk Erişim
 
-Yeni kurulan bir Debian sunucuya genellikle iki yöntemle erişilebilir:
+Yeni kurulan bir Debian sunucuya genellikle iki yöntem ile erişebiliriz:
 
 * Hizmet sağlayıcının sanal konsolu.
 * SSH bağlantısı.
@@ -64,7 +60,7 @@ Yeni kurulan bir Debian sunucuya genellikle iki yöntemle erişilebilir:
 
 ### 1.1. Sanal Konsol ile Erişim
 
-Hizmet sağlayıcınızın paneline giriş yapın.
+Hizmet sağlayıcınızın size sunduğu paneline erişip girin.
 
 İlgili sunucuyu seçin ve varsa aşağıdaki seçeneklerden birini açın:
 
@@ -73,9 +69,9 @@ Hizmet sağlayıcınızın paneline giriş yapın.
 * Serial Console
 * KVM Console
 
-Sağlayıcının sunduğu konsol türüne göre ağ ve SSH hizmetinden bağımsız erişim mümkün olabilir. Ancak her web konsolunun böyle çalıştığı varsayılmamalıdır.
+Sağlayıcının sunduğu konsol türüne göre ağ ve SSH hizmetinden bağımsız erişim mümkün olabilir. Ancak her ağ konsolunun böyle çalıştığı varsayılmamalıdır.
 
-Kullanıcı adı istendiğinde sağlayıcının bildirdiği hesabı kullanın.
+Kullanıcı adı istendiğinde sağlayıcının bildirdiği kullanıcı adını kullanın.
 
 Örneğin:
 
@@ -84,7 +80,7 @@ login: root
 Password:
 ```
 
-Parola yazılırken karakterlerin görünmemesi normaldir.
+Geçersöz (password) yazılırken karakterlerin görünmemesi veya yıldız yıldız görünmesi normaldir.
 
 Giriş başarılı olduğunda aşağıdakine benzer bir komut satırı görebilirsiniz:
 
@@ -94,13 +90,13 @@ root@srv:~#
 
 #### Doğrulama
 
-Önce mevcut kullanıcıyı öğrenin:
+Önce mevcut kullanıcıyı şu komutları yazarak öğrenin:
 
 ```bash
 whoami
 ```
 
-Örnek çıktı:
+Umulan örnek çıktı:
 
 ```text
 root
@@ -118,13 +114,13 @@ hostname
 srv
 ```
 
-Bu iki komut, hangi kullanıcı hesabıyla ve hangi sistem adı altında çalıştığınızı gösterir.
+Bu iki komut, hangi kullanıcı adı ve hangi sistem adı altında çalıştığınızı gösterir.
 
-> **Önemli ayrıntı:** Komut satırındaki kullanıcı ve sunucu adları değiştirilebilir. Bu nedenle yalnızca komut satırının görünümünden hareketle sunucunun kimliği hakkında kesin hüküm verilmemelidir.
+> **Önemli ayrıntı:** Komut satırındaki kullanıcı ve sunucu adları değiştirilebilir. Bu nedenle yalnızca komut satırının görünümünden çıkarım yaparak sunucunun kimliği hakkında kesin hüküm verilmemelidir.
 
 ### 1.2. Doğrudan SSH ile Erişim
 
-Kendi bilgisayarınızda terminal açın.
+Kendi bilgisayarınızda uçbirim açın.
 
 Linux ve macOS üzerinde Terminal, Windows üzerinde PowerShell veya Windows Terminal kullanılabilir.
 
@@ -139,12 +135,12 @@ Komutun parçaları:
 | Parça | Anlamı |
 | :--- | :--- |
 | `ssh` | SSH istemcisini çalıştırır. |
-| `root` | Bağlanılacak kullanıcı hesabıdır. |
-| `@` | Kullanıcı adı ile sunucu adresini ayırır. |
-| `SUNUCU_IP_ADRESI` | Sunucunun IP adresidir. |
+| `root` | Bağlanılacak kullanıcı adıdır. |
+| `@` | Kullanıcı adı ile sunucu yeradını (adresini) ayırır. |
+| `SUNUCU_IP_ADRESI` | Sunucunun IP yeradıdır (adresidir). |
 | `-p 22` | Bağlantı kurulacak SSH portudur. |
 
-Sağlayıcı farklı bir kullanıcı veya port verdiyse bunları kullanın.
+Sağlayıcı, size farklı bir kullanıcı veya port verdiyse bunları kullanın.
 
 Örneğin:
 
