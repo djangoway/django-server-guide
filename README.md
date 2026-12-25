@@ -1,3 +1,3 @@
-# django-server-guide
+# DJANGOWAY: Django Server Guide
 
 [Server Provisioning](./server-provisioning)
