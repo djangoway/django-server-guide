@@ -1,10 +1,15 @@
 # DJANGOWAY: Django Server Guide
-## Debian Sunucu: İlk Erişim ve Güvenli Sistem Güncellemesi
+# Debian Sunucu
+
+Bu kılavuz, yeni kurulmuş bir Debian 13 (Trixie) sunucusuna ilk erişim, sunucu kimliğinin doğrulanması ve paket güncellemelerinin kontrollü uygulanması için temel çalışma düzenini kurar.
+
+## İlk Erişim ve Güvenli Sistem Güncellemesi
+
 
 * **Amaçlanmış ortam:** Yeni kurulmuş Debian 13 (Trixie) sunucusu
-* **Amaçlanmış okuyucu:** İlk sunucusunu yöneten geliştiriciler ve deneyimli sistem yöneticileri
+* **Amaçlanmış okuyucu:** İlk sunucusunu yöneten geliştiriciler ile komutu değil sistem etkisini denetlemek isteyen sistem yöneticileri
 * **Amaçlanmış kapsam:** İlk bağlantı, sunucu kimliği, paket yönetimi, güncelleme, temizlik ve yeniden başlatma
-* **Amaçlanmış temel kaynak:** Debian'ın resmi APT belgeleri
+* **Amaçlanmış temel kaynak:** Debian'ın resmi APT belgeleri (`apt(8)`, `apt-get(8)`), OpenSSH kılavuzları ve Debian sürüm belgeleri
 
 ### Kılavuzun bu bölümü sonunda ne öğrenmiş olacaksınız?
 
