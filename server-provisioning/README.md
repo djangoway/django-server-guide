@@ -34,3 +34,9 @@ Tüm bağlantılar göreli olduğundan proje deposu altında yayınlamaya uygund
 - Ana sayfaya yol haritasının gerekçesi ve bağımlılık tablosu eklendi.
 - Sol menüde etkin sayfa işaretlemesi düzeltildi.
 - Eski ilk konu adresi yönlendirme için korundu.
+
+## Revizyon 1.2
+- 12 yeni konu eklendi; toplam 63 konu.
+- Teknik terimler sözlüğü ve erişilebilir dialog açılır penceresi eklendi.
+- Sözlük verileri `assets/glossary.js` içindedir.
+- İçerik ve teknik doğrulama hâlâ gerçek sunucuya göre kontrol edilmelidir.
