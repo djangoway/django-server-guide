@@ -28,3 +28,9 @@ Tüm bağlantılar göreli olduğundan proje deposu altında yayınlamaya uygund
 ## Geliştirme
 
 İçerik sayfaları düz HTML'dir. Görünüm `assets/style.css`, arama ve ilerleme `assets/app.js` içindedir. İlerleme tarayıcı localStorage alanında saklanır.
+
+## Revizyon 1.1
+- İlk konu tüm sunucu türlerini kapsayacak şekilde genişletildi.
+- Ana sayfaya yol haritasının gerekçesi ve bağımlılık tablosu eklendi.
+- Sol menüde etkin sayfa işaretlemesi düzeltildi.
+- Eski ilk konu adresi yönlendirme için korundu.
