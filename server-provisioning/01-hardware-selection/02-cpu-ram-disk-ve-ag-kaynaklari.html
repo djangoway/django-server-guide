@@ -1,3 +1,635 @@
 <!DOCTYPE html>
 
-<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Django için Debian 13 sunucu hazırlama kılavuzu" name="description"/><title>CPU, RAM, disk ve ağ kaynakları | Django Sunucu Kılavuzu</title><link href="../assets/style.css" rel="stylesheet"/></head><body data-depth="1"><a class="skip" href="#content">İçeriğe geç</a><header class="top"><button aria-controls="sidebar" aria-expanded="false" class="menu" id="menu" type="button">Menü</button><a class="brand" href="../index.html">Django Sunucu Kılavuzu</a><span class="small">Debian 13 · GitHub Pages</span></header><div class="layout"><aside aria-label="Dokümantasyon menüsü" class="sidebar" id="sidebar"><label class="side-heading" for="search">KILAVUZDA ARA</label><a class="glossary-link" href="../glossary.html">Terimler sözlüğü</a><input autocomplete="off" class="search" id="search" placeholder="Konu ara..." type="search"/><div aria-live="polite" class="search-results" id="results"></div><a class="" href="../index.html">Genel bakış ve yol haritası</a><div class="side-heading">01 · Sunucu ve altyapı seçimi</div><a class="" href="../01-hardware-selection/index.html">Aşama özeti</a><a class="" href="../01-hardware-selection/01-sunucu-turleri-ve-aralarindaki-farklar.html">01. Sunucu türleri ve aralarındaki farklar</a><a aria-current="page" class="active" href="../01-hardware-selection/02-cpu-ram-disk-ve-ag-kaynaklari.html">02. CPU, RAM, disk ve ağ kaynakları</a><a class="" href="../01-hardware-selection/03-sunucu-saglayicisi-secimi.html">03. Sunucu sağlayıcısı seçimi</a><a class="" href="../01-hardware-selection/04-debian-13-isletim-sistemi-secimi.html">04. Debian 13 işletim sistemi seçimi</a><a class="" href="../01-hardware-selection/05-sunucuyu-olusturma.html">05. Sunucuyu oluşturma</a><a class="" href="../01-hardware-selection/06-ipv4-ipv6-ve-erisim-bilgileri.html">06. IPv4, IPv6 ve erişim bilgileri</a><a class="" href="../01-hardware-selection/07-i-s-yuku-ve-kapasite-gereksinimlerinin-belirlenmesi.html">07. İş yükü ve kapasite gereksinimlerinin belirlenmesi</a><a class="" href="../01-hardware-selection/08-sorumluluk-paylasimi-sla-ve-veri-yerlesimi.html">08. Sorumluluk paylaşımı, SLA ve veri yerleşimi</a><div class="side-heading">02 · İlk erişim ve kullanıcı yönetimi</div><a class="" href="../02-os-selection/index.html">Aşama özeti</a><a class="" href="../02-os-selection/01-ssh-nasil-calisir.html">01. SSH nasıl çalışır?</a><a class="" href="../02-os-selection/02-i-lk-ssh-baglantisi.html">02. İlk SSH bağlantısı</a><a class="" href="../02-os-selection/03-root-hesabinin-gorevleri-ve-riskleri.html">03. root hesabının görevleri ve riskleri</a><a class="" href="../02-os-selection/04-yonetici-kullanicisi-olusturma.html">04. Yönetici kullanıcısı oluşturma</a><a class="" href="../02-os-selection/05-sudo-yetkileri.html">05. sudo yetkileri</a><a class="" href="../02-os-selection/06-ssh-anahtari-olusturma.html">06. SSH anahtarı oluşturma</a><a class="" href="../02-os-selection/07-ssh-anahtariyla-baglanma.html">07. SSH anahtarıyla bağlanma</a><a class="" href="../02-os-selection/08-ssh-yapilandirmasini-guvenli-kilma.html">08. SSH yapılandırmasını güvenli kılma</a><a class="" href="../02-os-selection/09-root-ssh-ve-parola-girisini-kisitlama.html">09. root SSH ve parola girişini kısıtlama</a><a class="" href="../02-os-selection/10-kurtarma-konsolu-ve-baglanti-kaybina-hazirlik.html">10. Kurtarma konsolu ve bağlantı kaybına hazırlık</a><a class="" href="../02-os-selection/11-ssh-kimlik-dogrulama-yontemleri-ve-etkin-yapilandirma.html">11. SSH kimlik doğrulama yöntemleri ve etkin yapılandırma</a><div class="side-heading">03 · İşletim sistemi güvenliği</div><a class="" href="../03-initial-hardening/index.html">Aşama özeti</a><a class="" href="../03-initial-hardening/01-paketleri-guncelleme.html">01. Paketleri güncelleme</a><a class="" href="../03-initial-hardening/02-otomatik-guvenlik-guncellemeleri.html">02. Otomatik güvenlik güncellemeleri</a><a class="" href="../03-initial-hardening/03-nftables-veya-ufw-secimi.html">03. nftables veya UFW seçimi</a><a class="" href="../03-initial-hardening/04-acik-portlari-belirleme.html">04. Açık portları belirleme</a><a class="" href="../03-initial-hardening/05-ssh-erisimini-koruma.html">05. SSH erişimini koruma</a><a class="" href="../03-initial-hardening/06-fail2ban-degerlendirmesi.html">06. Fail2ban değerlendirmesi</a><a class="" href="../03-initial-hardening/07-gereksiz-servisleri-kapatma.html">07. Gereksiz servisleri kapatma</a><a class="" href="../03-initial-hardening/08-saat-senkronizasyonu.html">08. Saat senkronizasyonu</a><a class="" href="../03-initial-hardening/09-sistem-ve-guvenlik-gunlukleri.html">09. Sistem ve güvenlik günlükleri</a><a class="" href="../03-initial-hardening/10-apt-depo-kaynaklari-ve-paket-guven-zinciri.html">10. APT depo kaynakları ve paket güven zinciri</a><a class="" href="../03-initial-hardening/11-guvenlik-temel-cizgisi-ve-yeniden-baslatma-dogrulamasi.html">11. Güvenlik temel çizgisi ve yeniden başlatma doğrulaması</a><div class="side-heading">04 · İzleme, bakım ve kurtarma</div><a class="" href="../04-operations-recovery/index.html">Aşama özeti</a><a class="" href="../04-operations-recovery/01-disk-ve-dosya-sistemi.html">01. Disk ve dosya sistemi</a><a class="" href="../04-operations-recovery/02-dosya-izinleri-ve-sahiplik.html">02. Dosya izinleri ve sahiplik</a><a class="" href="../04-operations-recovery/03-systemd-servis-yonetimi.html">03. systemd servis yönetimi</a><a class="" href="../04-operations-recovery/04-cpu-ram-ve-disk-izleme.html">04. CPU, RAM ve disk izleme</a><a class="" href="../04-operations-recovery/05-journalctl-gunluk-incelemesi.html">05. journalctl günlük incelemesi</a><a class="" href="../04-operations-recovery/06-yedekleme-stratejisi.html">06. Yedekleme stratejisi</a><a class="" href="../04-operations-recovery/07-snapshot-degerlendirmesi.html">07. Snapshot değerlendirmesi</a><a class="" href="../04-operations-recovery/08-yedek-geri-yukleme-testi.html">08. Yedek geri yükleme testi</a><a class="" href="../04-operations-recovery/09-kurtarma-ve-acil-erisim.html">09. Kurtarma ve acil erişim</a><a class="" href="../04-operations-recovery/10-yedekleme-kapsami-sifreleme-ve-saklama-politikasi.html">10. Yedekleme kapsamı, şifreleme ve saklama politikası</a><a class="" href="../04-operations-recovery/11-degisiklik-yonetimi-ve-sistem-envanteri.html">11. Değişiklik yönetimi ve sistem envanteri</a><div class="side-heading">05 · Ağ, DNS ve HTTPS hazırlığı</div><a class="" href="../05-network-dns/index.html">Aşama özeti</a><a class="" href="../05-network-dns/01-ip-ve-dns-kavramlari.html">01. IP ve DNS kavramları</a><a class="" href="../05-network-dns/02-alan-adi-ve-alt-alan-adi-plani.html">02. Alan adı ve alt alan adı planı</a><a class="" href="../05-network-dns/03-dns-kayitlari.html">03. DNS kayıtları</a><a class="" href="../05-network-dns/04-http-ve-https.html">04. HTTP ve HTTPS</a><a class="" href="../05-network-dns/05-reverse-proxy-kavrami.html">05. Reverse proxy kavramı</a><a class="" href="../05-network-dns/06-nginx-degerlendirmesi.html">06. Nginx değerlendirmesi</a><a class="" href="../05-network-dns/07-tls-ve-let-s-encrypt.html">07. TLS ve Let’s Encrypt</a><a class="" href="../05-network-dns/08-web-portlarini-duzenleme.html">08. Web portlarını düzenleme</a><a class="" href="../05-network-dns/09-dns-cozumleme-zinciri-ve-ttl-davranisi.html">09. DNS çözümleme zinciri ve TTL davranışı</a><a class="" href="../05-network-dns/10-tls-sertifika-yasam-dongusu-ve-yenileme-testi.html">10. TLS sertifika yaşam döngüsü ve yenileme testi</a><div class="side-heading">06 · Python ve Django öncesi hazırlık</div><a class="" href="../06-python-readiness/index.html">Aşama özeti</a><a class="" href="../06-python-readiness/01-python-surum-uyumlulugu.html">01. Python sürüm uyumluluğu</a><a class="" href="../06-python-readiness/02-python-sistem-paketleri.html">02. Python sistem paketleri</a><a class="" href="../06-python-readiness/03-venv-sanal-ortam.html">03. venv sanal ortam</a><a class="" href="../06-python-readiness/04-git-kurulumu.html">04. Git kurulumu</a><a class="" href="../06-python-readiness/05-github-uzerinden-kod-aktarimi.html">05. GitHub üzerinden kod aktarımı</a><a class="" href="../06-python-readiness/06-proje-dizin-yapisi.html">06. Proje dizin yapısı</a><a class="" href="../06-python-readiness/07-uygulama-servis-hesabi.html">07. Uygulama servis hesabı</a><a class="" href="../06-python-readiness/08-dosya-sahipligi-ve-izinleri.html">08. Dosya sahipliği ve izinleri</a><a class="" href="../06-python-readiness/09-ortam-degiskenleri-ve-sirlar.html">09. Ortam değişkenleri ve sırlar</a><a class="" href="../06-python-readiness/10-postgresql-ihtiyacini-degerlendirme.html">10. PostgreSQL ihtiyacını değerlendirme</a><a class="" href="../06-python-readiness/11-python-bagimlilik-kilitleme-ve-tekrarlanabilir-kurulum.html">11. Python bağımlılık kilitleme ve tekrarlanabilir kurulum</a><a class="" href="../06-python-readiness/12-uretim-dagitim-hesabi-sirlar-ve-geri-alma-plani.html">12. Üretim dağıtım hesabı, sırlar ve geri alma planı</a></aside><main class="doc" id="content"><div class="crumb"><a href="../index.html">Yol haritası</a> / <a href="index.html">Sunucu ve altyapı seçimi</a> / 02</div><h1>CPU, RAM, disk ve ağ kaynakları</h1><div class="meta"><span class="pill">Aşama 1</span><span class="pill">Konu 1.2</span><span class="pill">Debian 13</span></div><p class="lead">Başlangıç örneği: 2 vCPU, 2–4 GB RAM, 30–50 GB SSD; gerçek yükle ölçerek büyüt.</p><h2 id="amac">Amaç ve bağlam</h2><p>Başlangıç örneği: 2 vCPU, 2–4 GB RAM, 30–50 GB SSD; gerçek yükle ölçerek büyüt.</p><p>Bu başlık, <strong>sunucu ve altyapı seçimi</strong> kapsamındaki hazırlık kararlarından biridir. Yapılacak işlem, sistemin mevcut durumuna göre uygulanmalıdır; komutların bir bölümünün yalnızca bilgi topladığı, diğerlerinin kalıcı değişiklik yaptığı unutulmamalıdır.</p><h2 id="onkosul">Ön koşullar</h2><ul><li>Hedef sunucu ve işletim sistemi sürümü bilinmeli.</li><li>İşlem için gerekli hesap ve yetkiler doğrulanmalı.</li><li>Yapılandırma değiştirilecekse mevcut değerler kaydedilmeli.</li><li>Bağlantıyı veya sistemi etkileyebilecek işlemlerde kurtarma erişimi hazır olmalı.</li></ul><h2 id="terimler">İlgili teknik terimler</h2><p>Bu aşamada sık karşılaşılan kavramlar aşağıdadır. İlgili konuya göre gerekli terimleri öncelikle inceleyin.</p><dl class="glossary"><dt>VPS</dt><dd>Virtual Private Server; sanallaştırılmış kaynaklarla sunulan sunucu.</dd><dt>VDS</dt><dd>Virtual Dedicated Server; kaynak ayrımı sağlayıcıya göre değişebilen ticari ad.</dd><dt>vCPU</dt><dd>Sanal makineye sunulan mantıksal işlemci kapasitesi.</dd><dt>RAM</dt><dd>Çalışan programların kullandığı geçici bellek.</dd><dt>NVMe</dt><dd>Yüksek performanslı depolama erişim protokolü.</dd><dt>IPv4</dt><dd>32 bitlik IP adresleme sürümü.</dd><dt>IPv6</dt><dd>128 bitlik IP adresleme sürümü.</dd><dt>CIDR</dt><dd>IP ağ önekini /24 gibi gösteren adresleme yöntemi.</dd><dt>KVM</dt><dd>Linux çekirdeği temelli sanallaştırma altyapısı.</dd><dt>İmaj</dt><dd>Hazır işletim sistemi görüntüsü.</dd><dt>Hypervisor</dt><dd>Sanal makinelerin kaynaklarını yöneten sanallaştırma katmanı.</dd></dl><h2 id="uygulama">Uygulama yaklaşımı</h2><p>Bu konu bir karar veya mimari değerlendirme gerektirir. Sağlayıcı belgelerini ve sistem envanterini kullanarak seçeneğinizi kaydedin. İlgili yapılandırmayı sonraki uygulama adımına geçmeden doğrulayın.</p><div class="callout warn"><strong>Sık karşılaşılan hata</strong><p>Sadece RAM miktarına bakarak kapasite belirleme.</p></div><h2 id="dogrulama">Doğrulama ve kabul ölçütü</h2><div class="callout"><strong>Beklenen sonuç</strong><p>Disk türü, trafik kotası ve yükseltme imkânı belgelenmeli.</p></div><ol><li>İşlem öncesi ve sonrası durumu karşılaştırın.</li><li>İlgili komut hata verdiyse ilerlemeyi tamamlandı olarak işaretlemeyin.</li><li>Bağlantı veya servis ayarı değiştiyse yeni oturum ve yeniden başlatma davranışını gerektiğinde test edin.</li><li>Doğrulama sonucunu sunucu envanterine kaydedin.</li></ol><h2 id="geri">Hata ve geri dönüş</h2><p>İşlem başarısızsa önce hata çıktısını ve sistem günlüklerini inceleyin. Değişiklik yapılmışsa önceki yapılandırmayı geri yükleyin; SSH veya ağ erişimi kaybolduysa sağlayıcının konsol/kurtarma kanalını kullanın. Sorunun nedeni belirlenmeden aynı değişikliği tekrar tekrar uygulamayın.</p><label class="check"><input data-progress="0-1" type="checkbox"/><span>Bu konunun ön koşullarını, uygulamasını ve kabul ölçütünü doğruladım.</span></label><p aria-live="polite" class="status">İşaretleme yalnızca bu tarayıcıda saklanır.</p><nav aria-label="Önceki ve sonraki konu" class="nav-bottom"><a href="../01-hardware-selection/01-sunucu-turleri-ve-aralarindaki-farklar.html">← Önceki konu</a><a href="../01-hardware-selection/03-sunucu-saglayicisi-secimi.html">Sonraki konu →</a></nav><footer class="foot">Debian 13 odaklı bağımsız teknik dokümantasyon. İşlemleri uygulamadan önce sunucu durumunu, resmî belgeleri ve geri dönüş yolunu doğrulayın.</footer></main><nav aria-label="Sayfa içeriği" class="toc"><div class="side-heading">BU SAYFADA</div><a href="#amac">Amaç</a><a href="#onkosul">Ön koşullar</a><a href="#terimler">Terimler</a><a href="#uygulama">Uygulama</a><a href="#dogrulama">Doğrulama</a><a href="#geri">Geri dönüş</a></nav></div><script defer="" src="../assets/app.js"></script><dialog aria-labelledby="term-heading" class="term-dialog" id="term-dialog"><div class="term-dialog-header"><h2 id="term-heading" tabindex="-1">Terim</h2><button aria-label="Sözlüğü kapat" id="term-close" type="button">Kapat ×</button></div><div id="term-description"></div><p class="term-dialog-foot"><a href="#" id="term-all">Sözlüğün tamamını aç</a></p></dialog><script defer="" src="../assets/glossary.js"></script></body></html>
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Django için Debian 13 sunucu hazırlama kılavuzu" name="description"/><title>CPU, RAM, disk ve ağ kaynakları | Django Sunucu Kılavuzu</title><link href="../assets/style.css" rel="stylesheet"/></head><body data-depth="1"><a class="skip" href="#content">İçeriğe geç</a><header class="top"><button aria-controls="sidebar" aria-expanded="false" class="menu" id="menu" type="button">Menü</button><a class="brand" href="../index.html">Django Sunucu Kılavuzu</a><span class="small">Debian 13 · GitHub Pages</span></header><div class="layout"><aside aria-label="Dokümantasyon menüsü" class="sidebar" id="sidebar"><label class="side-heading" for="search">KILAVUZDA ARA</label><a class="glossary-link" href="../glossary.html">Terimler sözlüğü</a><input autocomplete="off" class="search" id="search" placeholder="Konu ara..." type="search"/><div aria-live="polite" class="search-results" id="results"></div><a class="" href="../index.html">Genel bakış ve yol haritası</a><div class="side-heading">01 · Sunucu ve altyapı seçimi</div><a class="" href="../01-hardware-selection/index.html">Aşama özeti</a><a class="" href="../01-hardware-selection/01-sunucu-turleri-ve-aralarindaki-farklar.html">01. Sunucu türleri ve aralarındaki farklar</a><a aria-current="page" class="active" href="../01-hardware-selection/02-cpu-ram-disk-ve-ag-kaynaklari.html">02. CPU, RAM, disk ve ağ kaynakları</a><a class="" href="../01-hardware-selection/03-sunucu-saglayicisi-secimi.html">03. Sunucu sağlayıcısı seçimi</a><a class="" href="../01-hardware-selection/04-isletim-sistemi-secimi.html">04. İşletim sistemi seçimi</a><a class="" href="../01-hardware-selection/05-sunucuyu-olusturma.html">05. Sunucuyu oluşturma</a><a class="" href="../01-hardware-selection/06-ipv4-ipv6-ve-erisim-bilgileri.html">06. IPv4, IPv6 ve erişim bilgileri</a><a class="" href="../01-hardware-selection/07-i-s-yuku-ve-kapasite-gereksinimlerinin-belirlenmesi.html">07. İş yükü ve kapasite gereksinimlerinin belirlenmesi</a><a class="" href="../01-hardware-selection/08-sorumluluk-paylasimi-sla-ve-veri-yerlesimi.html">08. Sorumluluk paylaşımı, SLA ve veri yerleşimi</a><div class="side-heading">02 · İlk erişim ve kullanıcı yönetimi</div><a class="" href="../02-os-selection/index.html">Aşama özeti</a><a class="" href="../02-os-selection/01-ssh-nasil-calisir.html">01. SSH nasıl çalışır?</a><a class="" href="../02-os-selection/02-i-lk-ssh-baglantisi.html">02. İlk SSH bağlantısı</a><a class="" href="../02-os-selection/03-root-hesabinin-gorevleri-ve-riskleri.html">03. root hesabının görevleri ve riskleri</a><a class="" href="../02-os-selection/04-yonetici-kullanicisi-olusturma.html">04. Yönetici kullanıcısı oluşturma</a><a class="" href="../02-os-selection/05-sudo-yetkileri.html">05. sudo yetkileri</a><a class="" href="../02-os-selection/06-ssh-anahtari-olusturma.html">06. SSH anahtarı oluşturma</a><a class="" href="../02-os-selection/07-ssh-anahtariyla-baglanma.html">07. SSH anahtarıyla bağlanma</a><a class="" href="../02-os-selection/08-ssh-yapilandirmasini-guvenli-kilma.html">08. SSH yapılandırmasını güvenli kılma</a><a class="" href="../02-os-selection/09-root-ssh-ve-parola-girisini-kisitlama.html">09. root SSH ve parola girişini kısıtlama</a><a class="" href="../02-os-selection/10-kurtarma-konsolu-ve-baglanti-kaybina-hazirlik.html">10. Kurtarma konsolu ve bağlantı kaybına hazırlık</a><a class="" href="../02-os-selection/11-ssh-kimlik-dogrulama-yontemleri-ve-etkin-yapilandirma.html">11. SSH kimlik doğrulama yöntemleri ve etkin yapılandırma</a><div class="side-heading">03 · İşletim sistemi güvenliği</div><a class="" href="../03-initial-hardening/index.html">Aşama özeti</a><a class="" href="../03-initial-hardening/01-paketleri-guncelleme.html">01. Paketleri güncelleme</a><a class="" href="../03-initial-hardening/02-otomatik-guvenlik-guncellemeleri.html">02. Otomatik güvenlik güncellemeleri</a><a class="" href="../03-initial-hardening/03-nftables-veya-ufw-secimi.html">03. nftables veya UFW seçimi</a><a class="" href="../03-initial-hardening/04-acik-portlari-belirleme.html">04. Açık portları belirleme</a><a class="" href="../03-initial-hardening/05-ssh-erisimini-koruma.html">05. SSH erişimini koruma</a><a class="" href="../03-initial-hardening/06-fail2ban-degerlendirmesi.html">06. Fail2ban değerlendirmesi</a><a class="" href="../03-initial-hardening/07-gereksiz-servisleri-kapatma.html">07. Gereksiz servisleri kapatma</a><a class="" href="../03-initial-hardening/08-saat-senkronizasyonu.html">08. Saat senkronizasyonu</a><a class="" href="../03-initial-hardening/09-sistem-ve-guvenlik-gunlukleri.html">09. Sistem ve güvenlik günlükleri</a><a class="" href="../03-initial-hardening/10-apt-depo-kaynaklari-ve-paket-guven-zinciri.html">10. APT depo kaynakları ve paket güven zinciri</a><a class="" href="../03-initial-hardening/11-guvenlik-temel-cizgisi-ve-yeniden-baslatma-dogrulamasi.html">11. Güvenlik temel çizgisi ve yeniden başlatma doğrulaması</a><div class="side-heading">04 · İzleme, bakım ve kurtarma</div><a class="" href="../04-operations-recovery/index.html">Aşama özeti</a><a class="" href="../04-operations-recovery/01-disk-ve-dosya-sistemi.html">01. Disk ve dosya sistemi</a><a class="" href="../04-operations-recovery/02-dosya-izinleri-ve-sahiplik.html">02. Dosya izinleri ve sahiplik</a><a class="" href="../04-operations-recovery/03-systemd-servis-yonetimi.html">03. systemd servis yönetimi</a><a class="" href="../04-operations-recovery/04-cpu-ram-ve-disk-izleme.html">04. CPU, RAM ve disk izleme</a><a class="" href="../04-operations-recovery/05-journalctl-gunluk-incelemesi.html">05. journalctl günlük incelemesi</a><a class="" href="../04-operations-recovery/06-yedekleme-stratejisi.html">06. Yedekleme stratejisi</a><a class="" href="../04-operations-recovery/07-snapshot-degerlendirmesi.html">07. Snapshot değerlendirmesi</a><a class="" href="../04-operations-recovery/08-yedek-geri-yukleme-testi.html">08. Yedek geri yükleme testi</a><a class="" href="../04-operations-recovery/09-kurtarma-ve-acil-erisim.html">09. Kurtarma ve acil erişim</a><a class="" href="../04-operations-recovery/10-yedekleme-kapsami-sifreleme-ve-saklama-politikasi.html">10. Yedekleme kapsamı, şifreleme ve saklama politikası</a><a class="" href="../04-operations-recovery/11-degisiklik-yonetimi-ve-sistem-envanteri.html">11. Değişiklik yönetimi ve sistem envanteri</a><div class="side-heading">05 · Ağ, DNS ve HTTPS hazırlığı</div><a class="" href="../05-network-dns/index.html">Aşama özeti</a><a class="" href="../05-network-dns/01-ip-ve-dns-kavramlari.html">01. IP ve DNS kavramları</a><a class="" href="../05-network-dns/02-alan-adi-ve-alt-alan-adi-plani.html">02. Alan adı ve alt alan adı planı</a><a class="" href="../05-network-dns/03-dns-kayitlari.html">03. DNS kayıtları</a><a class="" href="../05-network-dns/04-http-ve-https.html">04. HTTP ve HTTPS</a><a class="" href="../05-network-dns/05-reverse-proxy-kavrami.html">05. Reverse proxy kavramı</a><a class="" href="../05-network-dns/06-nginx-degerlendirmesi.html">06. Nginx değerlendirmesi</a><a class="" href="../05-network-dns/07-tls-ve-let-s-encrypt.html">07. TLS ve Let’s Encrypt</a><a class="" href="../05-network-dns/08-web-portlarini-duzenleme.html">08. Web portlarını düzenleme</a><a class="" href="../05-network-dns/09-dns-cozumleme-zinciri-ve-ttl-davranisi.html">09. DNS çözümleme zinciri ve TTL davranışı</a><a class="" href="../05-network-dns/10-tls-sertifika-yasam-dongusu-ve-yenileme-testi.html">10. TLS sertifika yaşam döngüsü ve yenileme testi</a><div class="side-heading">06 · Python ve Django öncesi hazırlık</div><a class="" href="../06-python-readiness/index.html">Aşama özeti</a><a class="" href="../06-python-readiness/01-python-surum-uyumlulugu.html">01. Python sürüm uyumluluğu</a><a class="" href="../06-python-readiness/02-python-sistem-paketleri.html">02. Python sistem paketleri</a><a class="" href="../06-python-readiness/03-venv-sanal-ortam.html">03. venv sanal ortam</a><a class="" href="../06-python-readiness/04-git-kurulumu.html">04. Git kurulumu</a><a class="" href="../06-python-readiness/05-github-uzerinden-kod-aktarimi.html">05. GitHub üzerinden kod aktarımı</a><a class="" href="../06-python-readiness/06-proje-dizin-yapisi.html">06. Proje dizin yapısı</a><a class="" href="../06-python-readiness/07-uygulama-servis-hesabi.html">07. Uygulama servis hesabı</a><a class="" href="../06-python-readiness/08-dosya-sahipligi-ve-izinleri.html">08. Dosya sahipliği ve izinleri</a><a class="" href="../06-python-readiness/09-ortam-degiskenleri-ve-sirlar.html">09. Ortam değişkenleri ve sırlar</a><a class="" href="../06-python-readiness/10-postgresql-ihtiyacini-degerlendirme.html">10. PostgreSQL ihtiyacını değerlendirme</a><a class="" href="../06-python-readiness/11-python-bagimlilik-kilitleme-ve-tekrarlanabilir-kurulum.html">11. Python bağımlılık kilitleme ve tekrarlanabilir kurulum</a><a class="" href="../06-python-readiness/12-uretim-dagitim-hesabi-sirlar-ve-geri-alma-plani.html">12. Üretim dağıtım hesabı, sırlar ve geri alma planı</a></aside><main class="doc" id="content"><div class="crumb"><a href="../index.html">Yol haritası</a> / <a href="index.html">Sunucu ve altyapı seçimi</a> / 02</div><h1>CPU, RAM, disk ve ağ kaynakları</h1><div class="meta"><span class="pill">Aşama 1</span><span class="pill">Konu 1.2</span><span class="pill">Debian 13</span></div>
+<p>Sunucu seçerken karşımıza çıkan ilk bilgiler genellikle işlemci
+sayısı, bellek kapasitesi, disk alanı ve ağ hızıdır.</p>
+<p>Örneğin bir sağlayıcı şu özelliklerde bir VPS sunabilir:</p>
+<ul>
+<li>4 vCPU</li>
+<li>8 GB RAM</li>
+<li>100 GB NVMe SSD</li>
+<li>1 Gbit/s ağ bağlantısı</li>
+</ul>
+<p>İlk bakışta bu bilgiler sunucunun ne kadar güçlü olduğunu anlatıyor
+gibi görünür. Ancak gerçekte yalnızca kaynakların bir bölümünü
+tanımlar.</p>
+<p>İki farklı sağlayıcının aynı özelliklerle sunduğu sunucular arasında
+önemli performans farkları bulunabilir.</p>
+<p>Bunun nedeni, <strong>bir kaynağın miktarı ile o kaynağın
+sağlayabildiği gerçek performansın aynı şey olmamasıdır.</strong></p>
+<p>Bu bölümde CPU, RAM, disk ve ağ kaynaklarını ayrı ayrı inceleyecek,
+ardından birlikte nasıl değerlendirilmesi gerektiğini öğreneceğiz.</p>
+<h2 id="1-sunucu-kaynakları-neden-önemlidir">1. Sunucu kaynakları neden
+önemlidir?</h2>
+<p>Bir sunucunun performansı, tek bir donanım bileşeninin gücüyle
+belirlenmez.</p>
+<p>Sunucu üzerinde çalışan uygulamalar farklı kaynaklara ihtiyaç
+duyar:</p>
+<table>
+<thead>
+<tr>
+<th>Kaynak</th>
+<th>Temel görevi</th>
+<th>Yetersiz kaldığında</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Hesaplama ve komutları yürütme</td>
+<td>İşlemler yavaşlayabilir, istekler birikebilir.</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Aktif verileri ve süreçleri bellekte tutma</td>
+<td>Bellek baskısı, takas kullanımı veya süreç sonlandırılması
+yaşanabilir.</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>Verileri kalıcı olarak saklama</td>
+<td>Dosya ve veritabanı işlemleri yavaşlayabilir.</td>
+</tr>
+<tr>
+<td>Ağ</td>
+<td>Sunucu ile diğer sistemler arasında veri taşıma</td>
+<td>Bağlantılar yavaşlayabilir veya gecikebilir.</td>
+</tr>
+</tbody>
+</table>
+<p>Bu kaynaklar birbirinden bağımsız değildir.</p>
+<p>Örneğin bir Django uygulamasında kullanıcı veritabanından bilgi
+istediğinde:</p>
+<ol type="1">
+<li>İstek ağ üzerinden sunucuya ulaşır.</li>
+<li>Uygulama işlemi CPU üzerinde yürütülür.</li>
+<li>Uygulamanın kullandığı veriler RAM'de tutulur.</li>
+<li>Gerekirse veritabanı diskten veri okur.</li>
+<li>Hazırlanan yanıt ağ üzerinden kullanıcıya gönderilir.</li>
+</ol>
+<p>Bu zincirdeki herhangi bir kaynak, işlemin tamamlanma süresini
+etkileyebilir.</p>
+<p><strong>Önemli ayrıntı:</strong> Bir uygulamanın yavaş olması,
+mutlaka CPU'nun yetersiz olduğu anlamına gelmez. İşlemci, diskten veya
+ağdan veri gelmesini bekliyor olabilir.</p>
+<p>Bu nedenle sunucu kaynaklarını değerlendirirken yalnızca
+kapasitelerine değil, uygulamanın hangi kaynağı ne şekilde kullandığına
+da bakmalıyız.</p>
+<h2 id="2-cpu-i̇şlem-gücü-ve-işlemci-paylaşımı">2. CPU: İşlem gücü ve
+işlemci paylaşımı</h2>
+<p>CPU (Central Processing Unit), işletim sistemi ve uygulamalar
+tarafından verilen komutları yürüten işlem birimidir.</p>
+<p>Sunucularda CPU kapasitesi genellikle çekirdek veya vCPU sayısıyla
+ifade edilir. Ancak bu kavramlar aynı anlama gelmez.</p>
+<h3 id="21-fiziksel-çekirdek-mantıksal-işlemci-ve-vcpu">2.1. Fiziksel
+çekirdek, mantıksal işlemci ve vCPU</h3>
+<p><strong>Fiziksel çekirdek</strong>, işlemcinin komut yürütebilen
+donanımsal işlem birimidir.</p>
+<p><strong>Mantıksal işlemci</strong>, işletim sisteminin ayrı bir
+yürütme birimi olarak gördüğü işlemci kaynağıdır.</p>
+<p>Örneğin SMT (Simultaneous Multithreading) destekleyen bir işlemcide
+bir fiziksel çekirdek, birden fazla mantıksal işlemci olarak
+görünebilir.</p>
+<p><strong>vCPU (Virtual CPU)</strong> ise sanal makineye sunulan sanal
+işlemci birimidir.</p>
+<p>Bir VPS üzerinde 4 vCPU bulunması, mutlaka dört fiziksel çekirdeğin
+yalnızca o VPS'e ayrıldığı anlamına gelmez.</p>
+<p>Sanallaştırma altyapısına bağlı olarak:</p>
+<ul>
+<li>vCPU'lar fiziksel işlemci kaynaklarını başka sanal makinelerle
+paylaşabilir.</li>
+<li>Sağlayıcı belirli işlemci kullanım sınırları uygulayabilir.</li>
+<li>Fiziksel işlemcinin yoğunluğu performansı etkileyebilir.</li>
+<li>Bazı hizmetlerde ayrılmış işlemci kaynakları sunulabilir.</li>
+</ul>
+<p>Dolayısıyla 4 vCPU bilgisi tek başına işlemci performansını
+belirlemek için yeterli değildir.</p>
+<h3 id="22-i̇şlemci-frekansı-ve-mimarisi">2.2. İşlemci frekansı ve
+mimarisi</h3>
+<p>İşlemci frekansı genellikle GHz ile ifade edilir. Ancak yüksek
+frekans her zaman daha yüksek performans anlamına gelmez.</p>
+<p>Performansı etkileyen başka unsurlar da vardır:</p>
+<ul>
+<li>İşlemcinin mimarisi</li>
+<li>İşlemci nesli</li>
+<li>Önbellek kapasitesi</li>
+<li>Bellek erişim performansı</li>
+<li>Komut başına yapılan iş miktarı (IPC)</li>
+<li>Isıl ve güç sınırlamaları</li>
+</ul>
+<p>Örneğin daha yeni bir işlemci, daha düşük frekansta çalışmasına
+rağmen eski bir işlemciden daha yüksek performans sağlayabilir.</p>
+<p>Bu nedenle sunucu paketlerini karşılaştırırken mümkünse kullanılan
+işlemcinin modelini de öğrenmeliyiz.</p>
+<h3 id="23-paylaşımlı-ve-ayrılmış-cpu">2.3. Paylaşımlı ve ayrılmış
+CPU</h3>
+<p><strong>Paylaşımlı CPU:</strong> Fiziksel işlemci kaynakları birden
+fazla sanal makine arasında paylaşılır. Avantajı genellikle daha düşük
+maliyettir. Ancak aynı fiziksel sunucudaki diğer iş yükleri, kaynak
+paylaşımına ve sağlayıcının planlama politikalarına bağlı olarak
+performansı etkileyebilir.</p>
+<p><strong>Ayrılmış CPU:</strong> Belirli işlemci kaynaklarının bir
+müşteriye ayrıldığı hizmet modelidir. Bu yaklaşım daha öngörülebilir
+performans sağlayabilir.</p>
+<p><strong>Ayrılmış vCPU, her sağlayıcıda aynı teknik garantiyi ifade
+etmez.</strong> Bir sağlayıcı fiziksel çekirdek ayırabilirken başka bir
+sağlayıcı belirli CPU kullanım hakkını garanti ediyor olabilir.</p>
+<p>Hizmet açıklamalarında şu soruların yanıtlarını aramalıyız:</p>
+<ol type="1">
+<li>vCPU kaynakları başka müşterilerle paylaşılıyor mu?</li>
+<li>Sürekli yüksek CPU kullanımına izin veriliyor mu?</li>
+<li>CPU kullanım kotası veya sınırlaması bulunuyor mu?</li>
+<li>İşlemci modeli açıklanıyor mu?</li>
+<li>Performans garantisi hangi koşullarda geçerli?</li>
+</ol>
+<h3 id="24-cpu-steal-time-nedir">2.4. CPU steal time nedir?</h3>
+<p>Sanallaştırılmış Linux sistemlerinde karşılaşabileceğimiz önemli
+ölçümlerden biri <strong>CPU steal time</strong> değeridir.</p>
+<p>Bu değer, sanal makinenin çalışmaya hazır olduğu ancak hipervizörün
+fiziksel CPU zamanını başka işler için kullandığı süreyi ifade eder.</p>
+<p>Debian üzerinde CPU istatistiklerini incelemek için:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">top</span></span></code></pre></div>
+<p>Çıktıda CPU kullanımının gösterildiği satırda <code>st</code> alanı
+bulunabilir. Bu alan steal time oranını gösterir.</p>
+<p>Sürekli yüksek steal time değerleri görülmesi, sanal makinenin
+fiziksel işlemci zamanına erişmekte zorlandığını düşündürebilir. Ancak
+tek bir ölçümle karar verilmemelidir.</p>
+<blockquote>
+<p><strong>Dikkat:</strong> Steal time değerinin düşük olması, işlemci
+performansının mutlaka iyi olduğunu kanıtlamaz. CPU kotası, işlemci
+mimarisi ve uygulamanın çalışma biçimi gibi başka etkenler de
+bulunabilir.</p>
+</blockquote>
+<h3 id="25-django-uygulamalarında-cpu-kullanımı">2.5. Django
+uygulamalarında CPU kullanımı</h3>
+<p>Django uygulamalarında CPU tüketimini etkileyebilecek işlemler
+arasında şunlar bulunur:</p>
+<ul>
+<li>Python kodunun yürütülmesi</li>
+<li>Veri işleme ve dönüştürme</li>
+<li>JSON serileştirme</li>
+<li>Şifreleme ve parola doğrulama</li>
+<li>Görsel işleme</li>
+<li>Yoğun hesaplama gerektiren görevler</li>
+</ul>
+<p>Ancak her Django isteği CPU ağırlıklı değildir. Örneğin
+veritabanından veri bekleyen bir uygulama, isteğin önemli bir bölümünde
+CPU kullanmıyor olabilir.</p>
+<p>Bu nedenle Django için CPU seçimi yapılırken yalnızca eşzamanlı
+kullanıcı sayısı değil, isteklerin ne tür işlemler gerçekleştirdiği de
+değerlendirilmelidir.</p>
+<h2 id="3-ram-bellek-kapasitesi-ve-bellek-baskısı">3. RAM: Bellek
+kapasitesi ve bellek baskısı</h2>
+<p>RAM (Random Access Memory), çalışan süreçlerin ve aktif verilerin
+tutulduğu hızlı bellektir.</p>
+<p>Sunucu seçerken RAM kapasitesi önemli bir ölçüttür. Ancak Linux'un
+belleği nasıl kullandığını anlamadan RAM tüketimini doğru yorumlamak
+zordur.</p>
+<h3 id="31-kullanılan-boş-ve-kullanılabilir-bellek">3.1. Kullanılan, boş
+ve kullanılabilir bellek</h3>
+<p>Linux üzerinde bellek durumunu incelemek için:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">free</span> <span class="at">-h</span></span></code></pre></div>
+<p>Örnek çıktı:</p>
+<pre class="text"><code>               total    used    free  shared  buff/cache  available
+Mem:           7.7Gi   2.1Gi   1.0Gi   120Mi       4.6Gi      5.2Gi
+Swap:          2.0Gi      0B   2.0Gi</code></pre>
+<p>Bu değerler örnektir.</p>
+<ul>
+<li><code>used</code>: Kullanılan bellek miktarı.</li>
+<li><code>free</code>: Tamamen boş olan bellek miktarı.</li>
+<li><code>available</code>: Yeni uygulamalar için, önemli ölçüde takas
+kullanımı gerektirmeden sağlanabileceği tahmin edilen bellek.</li>
+</ul>
+<p>Linux, kullanılmayan RAM'in bir bölümünü dosya sistemi önbelleği için
+değerlendirir. Bu nedenle boş belleğin az görünmesi tek başına sorun
+değildir.</p>
+<p>Örneğimizde yalnızca 1 GiB boş bellek bulunmasına rağmen yaklaşık 5,2
+GiB kullanılabilir bellek görünmektedir.</p>
+<p><strong>Önemli:</strong> <code>available</code> değeri bir tahmindir.
+Her koşulda aynı miktarda belleğin anında ve sorunsuz
+kullanılabileceğini garanti etmez.</p>
+<h3 id="32-linux-sayfa-önbelleği">3.2. Linux sayfa önbelleği</h3>
+<p>Linux, diskten okunan dosyaların bazı bölümlerini RAM'de
+saklayabilir. Buna <em>page cache</em> veya sayfa önbelleği denir.</p>
+<p>Amaç, aynı verilere tekrar ihtiyaç duyulduğunda disk erişimini
+azaltmaktır.</p>
+<ol type="1">
+<li>Uygulama diskten bir dosya okur.</li>
+<li>Linux dosyanın ilgili sayfalarını bellekte tutabilir.</li>
+<li>Dosyaya yeniden erişildiğinde bazı okumalar RAM üzerinden
+karşılanabilir.</li>
+</ol>
+<p>Bu mekanizma performansı artırabilir. Ancak kullanılabilir RAM
+azaldığında işletim sistemi, geri kazanılabilir önbellek sayfalarının
+bir bölümünü serbest bırakabilir.</p>
+<p>Bu nedenle sunucunun RAM kullanımını değerlendirirken önbelleği
+doğrudan gereksiz tüketim olarak görmemeliyiz.</p>
+<h3 id="33-swap-nedir">3.3. Swap nedir?</h3>
+<p>Swap, işletim sisteminin bazı bellek sayfalarını RAM dışındaki bir
+alanda tutmasına olanak sağlayan mekanizmadır. Genellikle disk üzerinde
+swap bölümü veya swap dosyası kullanılır.</p>
+<p>Swap, belirli koşullarda bellek baskısının yönetilmesine yardımcı
+olabilir. Ancak <strong>swap, RAM'in performans açısından eşdeğeri
+değildir.</strong></p>
+<p>Disk erişimi RAM erişiminden çok daha yavaş olabilir. Yoğun swap
+kullanımı, uygulama yanıt sürelerini ciddi biçimde etkileyebilir.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="ex">swapon</span> <span class="at">--show</span></span></code></pre></div>
+<p>Bu komut etkin swap alanlarını gösterir. Swap kullanımının bulunması
+tek başına sorun olduğu anlamına gelmez. Önemli olan sistemin sürekli
+yoğun takas işlemi yapıp yapmadığıdır.</p>
+<h3 id="34-zram-nedir">3.4. zram nedir?</h3>
+<p>zram, RAM içinde sıkıştırılmış blok aygıtları oluşturabilen Linux
+mekanizmasıdır. Bu aygıtlar swap amacıyla kullanılabilir.</p>
+<p>Sıkıştırma sayesinde belirli iş yüklerinde bellek kullanımının daha
+verimli yönetilmesi mümkün olabilir. Ancak sıkıştırma ve açma işlemleri
+CPU kaynağı tüketir.</p>
+<p>Bu nedenle zram her sunucu için otomatik olarak en iyi seçenek
+değildir.</p>
+<h3 id="35-oom-killer-ve-bellek-yetersizliği">3.5. OOM Killer ve bellek
+yetersizliği</h3>
+<p>Linux, bellek ihtiyacını karşılayamadığı durumlarda bazı süreçleri
+sonlandırabilir. Bu mekanizmayla ilişkili bileşenlerden biri OOM (Out of
+Memory) Killer'dır.</p>
+<p>Bir Django sunucusunda bellek yetersizliği yaşandığında:</p>
+<ul>
+<li>Uygulama süreçleri sonlandırılabilir.</li>
+<li>İstekler başarısız olabilir.</li>
+<li>Servis yeniden başlatılabilir.</li>
+<li>Kullanıcılar geçici erişim sorunları yaşayabilir.</li>
+</ul>
+<p>OOM olaylarını araştırmak için:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-k</span> <span class="at">-b</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> <span class="st">'out of memory'</span></span></code></pre></div>
+<p>Bu komut, mevcut açılışa ait çekirdek günlüklerinde ilgili ifadeyi
+arar. Ancak her OOM olayının aynı ifadeyle kaydedilmesi garanti
+değildir.</p>
+<h3 id="36-django-için-ram-nasıl-değerlendirilir">3.6. Django için RAM
+nasıl değerlendirilir?</h3>
+<p>Bir Django sunucusunda RAM yalnızca Django tarafından
+kullanılmaz.</p>
+<p>Bellek tüketen bileşenler arasında şunlar bulunabilir:</p>
+<ul>
+<li>İşletim sistemi</li>
+<li>Django uygulama süreçleri</li>
+<li>Gunicorn veya başka uygulama sunucuları</li>
+<li>Nginx</li>
+<li>PostgreSQL</li>
+<li>Redis</li>
+<li>Arka plan görevleri</li>
+<li>Dosya sistemi önbelleği</li>
+</ul>
+<p>Örneğin Gunicorn üzerinde birden fazla worker çalıştırıldığında her
+worker'ın bellek kullanımı toplam tüketimi etkiler.</p>
+<p>Ancak worker sayısını doğrudan tek bir sabit RAM değeriyle çarpmak da
+her zaman doğru sonuç vermez. Süreçler bazı bellek sayfalarını
+paylaşabilir.</p>
+<p>Bu nedenle bellek kapasitesini belirlemenin en güvenilir yolu, gerçek
+uygulama üzerinde ölçüm yapmaktır.</p>
+<h2 id="4-disk-kapasiteden-daha-fazlası">4. Disk: Kapasiteden daha
+fazlası</h2>
+<p>Disk, sunucunun kalıcı verilerini saklamak için kullanılır. İşletim
+sistemi dosyaları, uygulama kodları, günlükler, yüklenen dosyalar ve
+veritabanları disk üzerinde bulunabilir.</p>
+<p>Ancak disk seçiminde yalnızca kapasiteyi değerlendirmek yeterli
+değildir.</p>
+<h3 id="41-hdd-sata-ssd-ve-nvme-ssd">4.1. HDD, SATA SSD ve NVMe SSD</h3>
+<p><strong>HDD</strong>, hareketli mekanik parçalar kullanan geleneksel
+depolama teknolojisidir.</p>
+<p><strong>SSD</strong>, verileri yarı iletken bellek üzerinde
+saklar.</p>
+<p><strong>NVMe</strong>, SSD'lerin PCIe üzerinden yüksek performanslı
+iletişim kurmasını sağlayan bir protokoldür.</p>
+<p><strong>SATA ve NVMe aynı türden kavramlar değildir.</strong> SATA
+bir bağlantı arayüzüdür. NVMe ise genellikle PCIe üzerinden kullanılan
+bir depolama protokolüdür.</p>
+<p>NVMe SSD'ler özellikle paralel ve yoğun G/Ç işlemlerinde önemli
+avantajlar sağlayabilir. Ancak NVMe etiketinin bulunması, sanal
+sunucunun her koşulda yüksek disk performansı elde edeceği anlamına
+gelmez.</p>
+<h3 id="42-iops-throughput-ve-latency">4.2. IOPS, throughput ve
+latency</h3>
+<p><strong>IOPS (Input/Output Operations Per Second):</strong> Bir
+saniyede gerçekleştirilebilen giriş/çıkış işlemi sayısıdır.</p>
+<p><strong>Throughput:</strong> Birim zamanda aktarılabilen veri
+miktarıdır. Genellikle MB/s veya GB/s ile ifade edilir.</p>
+<p><strong>Latency:</strong> Bir G/Ç işleminin tamamlanması için geçen
+süredir. Genellikle milisaniye veya mikrosaniye cinsinden ölçülür.</p>
+<p>Bu ölçümler birbirleriyle ilişkilidir ancak aynı şeyi anlatmaz.</p>
+<p>Örneğin büyük dosyaları sıralı biçimde okuyan bir sistem yüksek
+aktarım hızından yararlanabilir. Çok sayıda küçük ve rastgele veritabanı
+işlemi gerçekleştiren sistemde ise gecikme ve IOPS daha belirleyici
+olabilir.</p>
+<h3 id="43-sıralı-ve-rastgele-erişim">4.3. Sıralı ve rastgele
+erişim</h3>
+<p><strong>Sıralı erişim</strong>, verilerin depolama üzerinde ardışık
+konumlardan okunması veya yazılmasıdır.</p>
+<p><strong>Rastgele erişim</strong>, farklı konumlardaki verilere
+erişilmesidir.</p>
+<p>Örneğin büyük bir yedekleme dosyasının okunması sıralı aktarım
+ağırlıklı olabilir. Veritabanının farklı sayfalara erişmesi ise rastgele
+G/Ç işlemleri oluşturabilir.</p>
+<p>Bu nedenle sağlayıcının yalnızca yüksek MB/s değeri paylaşması,
+veritabanı performansını değerlendirmek için yeterli değildir.</p>
+<h3 id="44-paylaşımlı-depolama">4.4. Paylaşımlı depolama</h3>
+<p>Bazı sanal sunucularda depolama altyapısı birden fazla müşteri
+tarafından paylaşılır.</p>
+<p>Performans şu etkenlerden etkilenebilir:</p>
+<ul>
+<li>Aynı depolama sistemindeki diğer iş yükleri</li>
+<li>Sağlayıcının IOPS sınırları</li>
+<li>Depolama ağının kapasitesi</li>
+<li>Önbellekleme politikaları</li>
+<li>Anlık yoğunluk</li>
+</ul>
+<p>100 GB NVMe depolama sunan iki VPS arasında belirgin performans
+farkları bulunabilir. Çünkü kapasite bilgisi, depolama hizmetinin
+performans garantisini açıklamaz.</p>
+<h3 id="45-disk-alanı-ve-inode">4.5. Disk alanı ve inode</h3>
+<p>Linux üzerinde disk kullanımını incelemek için:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span></span></code></pre></div>
+<p>Bu komut bağlı dosya sistemlerinin alan kullanımını gösterir.</p>
+<p>Ancak dosya sistemlerinde yalnızca boş alan önemli değildir.</p>
+<p><strong>Inode</strong>, Unix benzeri dosya sistemlerinde dosyalara
+ilişkin meta verileri temsil eden yapıdır.</p>
+<p>Bir dosya sistemi, boş alanı bulunmasına rağmen inode sınırına
+ulaşabilir.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="fu">df</span> <span class="at">-i</span></span></code></pre></div>
+<p>Bu komut inode kullanımını gösterir. Özellikle çok sayıda küçük dosya
+oluşturan uygulamalarda bu ayrım önemlidir.</p>
+<h3 id="46-snapshot-ve-yedekleme-aynı-şey-midir">4.6. Snapshot ve
+yedekleme aynı şey midir?</h3>
+<p>Hayır.</p>
+<p>Snapshot, belirli bir andaki depolama durumunu temsil eden
+mekanizmadır. Ancak snapshot'ın nasıl oluşturulduğu ve hangi arızalara
+karşı koruma sağladığı altyapıya bağlıdır.</p>
+<p>Örneğin aynı depolama sistemi üzerinde tutulan snapshot, depolama
+sisteminin tamamen kaybedilmesi durumunda yeterli koruma
+sağlamayabilir.</p>
+<p>Bu nedenle snapshot kullanmak, bağımsız yedekleme stratejisinin
+yerini otomatik olarak almaz.</p>
+<p><strong>Önemli:</strong> Bir yedeğin gerçekten kullanılabilir
+olduğunu anlamanın yolu, kontrollü geri yükleme testi yapmaktır.</p>
+<h2 id="5-ağ-bağlantı-hızından-daha-fazlası">5. Ağ: Bağlantı hızından
+daha fazlası</h2>
+<p>Ağ kaynakları, sunucunun kullanıcılarla ve diğer sistemlerle iletişim
+kurmasını sağlar.</p>
+<p>Sunucu sağlayıcıları genellikle ağ bağlantısını Mbit/s veya Gbit/s
+cinsinden tanımlar. Ancak bağlantı hızı, kullanıcıların her zaman bu
+hızdan yararlanacağı anlamına gelmez.</p>
+<h3 id="51-bant-genişliği-ve-gerçek-aktarım-hızı">5.1. Bant genişliği ve
+gerçek aktarım hızı</h3>
+<p>Bant genişliği, bir bağlantının veri taşıma kapasitesini ifade eder.
+Gerçek aktarım hızı ise belirli koşullarda elde edilen veri
+miktarıdır.</p>
+<p>Örneğin 1 Gbit/s bağlantı, teorik olarak saniyede 125 MB veri
+aktarımına karşılık gelir.</p>
+<p>Gerçek aktarım hızını şu etkenler etkileyebilir:</p>
+<ul>
+<li>Protokol yükleri</li>
+<li>Ağ yoğunluğu</li>
+<li>Paket kaybı</li>
+<li>Sunucu kaynakları</li>
+<li>Karşı tarafın bağlantısı</li>
+<li>Sağlayıcı sınırlandırmaları</li>
+</ul>
+<p>Dolayısıyla 1 Gbit/s port sunulması, her kullanıcıya sürekli 1 Gbit/s
+hız sağlanacağı anlamına gelmez.</p>
+<h3 id="52-gecikme-jitter-ve-paket-kaybı">5.2. Gecikme, jitter ve paket
+kaybı</h3>
+<p><strong>Latency</strong>, verinin ağ üzerinden iletilmesiyle ilişkili
+gecikmedir.</p>
+<p><strong>Jitter</strong>, gecikmenin zaman içindeki
+değişkenliğidir.</p>
+<p><strong>Packet loss</strong>, iletilen paketlerin bir bölümünün
+hedefe ulaşmamasıdır.</p>
+<p>Yüksek bant genişliğine sahip bir bağlantıda bile yüksek gecikme
+nedeniyle kullanıcı deneyimi kötü olabilir. Özellikle çok sayıda küçük
+isteğin gerçekleştirildiği uygulamalarda gecikme önemli hâle gelir.</p>
+<h3 id="53-trafik-kotası">5.3. Trafik kotası</h3>
+<p>Sunucu sağlayıcıları ağ hizmetini farklı biçimlerde
+sınırlandırabilir:</p>
+<ul>
+<li>Aylık toplam trafik kotası</li>
+<li>Belirli hız sınırı</li>
+<li>Adil kullanım politikası</li>
+<li>Gelen ve giden trafik için farklı kurallar</li>
+</ul>
+<p>Bu nedenle paketleri karşılaştırırken yalnızca bağlantı hızına değil,
+trafik politikasına da bakmalıyız. Özellikle dosya indirme veya medya
+sunma gibi iş yüklerinde trafik maliyeti önemli olabilir.</p>
+<h3 id="54-ipv4-ve-ipv6">5.4. IPv4 ve IPv6</h3>
+<p>IPv4 ve IPv6, ağ üzerindeki cihazların adreslenmesini sağlayan
+internet protokolleridir.</p>
+<p>Bir sunucu sağlayıcısı genel IPv4 adresi sunabilir, IPv6 adresi
+sağlayabilir, IPv4 için ek ücret isteyebilir veya bazı bağlantılarda NAT
+kullanabilir.</p>
+<p>Bu ayrıntılar sunucunun erişilebilirliğini ve ağ yapılandırmasını
+etkileyebilir. Özellikle genel IPv4 adresi bulunmayan hizmetlerde
+dışarıdan erişim için ek yapılandırmalar gerekebilir.</p>
+<h3 id="55-sunucunun-coğrafi-konumu">5.5. Sunucunun coğrafi konumu</h3>
+<p>Sunucunun kullanıcılarına fiziksel olarak yakın olması, ağ
+gecikmesini azaltmaya yardımcı olabilir. Ancak mesafe tek belirleyici
+değildir.</p>
+<p>İnternet servis sağlayıcılarının yönlendirme politikaları ve ağlar
+arası bağlantıları da önemlidir.</p>
+<p>Türkiye'deki kullanıcılar için Avrupa'daki iki farklı veri merkezi
+arasında gecikme farkı bulunabilir. Bu nedenle mümkünse gerçek bağlantı
+ölçümlerine bakılmalıdır.</p>
+<h2 id="6-kaynaklar-birlikte-nasıl-değerlendirilir">6. Kaynaklar
+birlikte nasıl değerlendirilir?</h2>
+<p>Sunucu performansını anlamanın önemli yollarından biri
+<strong>darboğaz (bottleneck)</strong> kavramını öğrenmektir.</p>
+<p>Darboğaz, sistemin performansını belirli bir anda sınırlayan
+kaynaktır. Ancak darboğaz sabit değildir; uygulamanın çalışma biçimine
+ve anlık yüke göre değişebilir.</p>
+<h3 id="61-cpu-yeterliyken-ram-neden-sorun-olabilir">6.1. CPU
+yeterliyken RAM neden sorun olabilir?</h3>
+<p>Bir Django uygulamasının CPU kullanımı düşük olabilir. Ancak uygulama
+süreçleri toplamda kullanılabilir belleği aşıyorsa sistem bellek baskısı
+yaşayabilir. CPU kullanımının düşük olması sunucunun sağlıklı olduğunu
+göstermez.</p>
+<h3 id="62-ram-yeterliyken-disk-neden-sorun-olabilir">6.2. RAM
+yeterliyken disk neden sorun olabilir?</h3>
+<p>Bellek kapasitesi yeterli olsa bile uygulama çok sayıda disk işlemi
+gerçekleştiriyor olabilir. Veritabanı sorguları depolama sisteminden
+yanıt bekliyorsa uygulamanın yanıt süresi uzayabilir. RAM artırmak
+sorunu çözmeyebilir.</p>
+<h3 id="63-ağ-hızlıyken-kullanıcı-neden-bekler">6.3. Ağ hızlıyken
+kullanıcı neden bekler?</h3>
+<p>Sunucunun 1 Gbit/s bağlantısı olabilir. Ancak Django uygulaması bir
+isteği hazırlamak için uzun süre harcıyorsa ağ kapasitesi sorunun
+kaynağı değildir.</p>
+<p>Uzak bir veritabanına yapılan çok sayıda sorgu da ağ gecikmesini
+önemli hâle getirebilir.</p>
+<h3 id="64-darboğaz-nasıl-araştırılır">6.4. Darboğaz nasıl
+araştırılır?</h3>
+<table>
+<thead>
+<tr>
+<th>Araç</th>
+<th>İncelenen alan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top</code></td>
+<td>Süreçler, CPU ve genel bellek durumu</td>
+</tr>
+<tr>
+<td><code>free -h</code></td>
+<td>Bellek ve swap durumu</td>
+</tr>
+<tr>
+<td><code>df -h</code></td>
+<td>Dosya sistemi kapasitesi</td>
+</tr>
+<tr>
+<td><code>df -i</code></td>
+<td>Inode kullanımı</td>
+</tr>
+<tr>
+<td><code>vmstat</code></td>
+<td>CPU, bellek, takas ve sistem etkinliği</td>
+</tr>
+<tr>
+<td><code>ss</code></td>
+<td>Ağ soketleri ve bağlantılar</td>
+</tr>
+<tr>
+<td><code>journalctl</code></td>
+<td>Sistem ve servis günlükleri</td>
+</tr>
+</tbody>
+</table>
+<p>Bu araçlar sorunu araştırmak için başlangıç sağlar. Ancak tek bir
+komutun çıktısından kesin teşhis koymak doğru değildir.</p>
+<p>Ölçümler mümkünse sorun yaşanan zaman aralığında, birden fazla örnek
+alınarak değerlendirilmelidir.</p>
+<h2 id="7-gerçekçi-sunucu-karşılaştırmaları">7. Gerçekçi sunucu
+karşılaştırmaları</h2>
+<p>Aşağıdaki iki sunucuyu düşünelim:</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Sunucu A</th>
+<th>Sunucu B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>4 paylaşımlı vCPU</td>
+<td>4 ayrılmış vCPU</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>8 GB</td>
+<td>8 GB</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>100 GB NVMe</td>
+<td>100 GB NVMe</td>
+</tr>
+<tr>
+<td>Ağ</td>
+<td>1 Gbit/s</td>
+<td>1 Gbit/s</td>
+</tr>
+<tr>
+<td>CPU politikası</td>
+<td>Paylaşımlı</td>
+<td>Ayrılmış kaynak</td>
+</tr>
+</tbody>
+</table>
+<p><em>Bu örnek varsayımsaldır.</em></p>
+<p>İlk bakışta iki sunucunun özellikleri oldukça benzerdir. Ancak
+işlemci kaynaklarının tahsis biçimi farklıdır.</p>
+<p>Sunucu B, CPU yoğun iş yüklerinde daha öngörülebilir performans
+sunabilir. Buna karşılık düşük ve düzensiz CPU kullanımı bulunan bir
+uygulamada Sunucu A ekonomik açıdan daha uygun olabilir.</p>
+<p>Yine de yalnızca bu bilgilerle kesin karar veremeyiz. İşlemci
+modellerini, depolama performansını, ağ koşullarını ve sağlayıcı
+politikalarını da öğrenmeliyiz.</p>
+<p><strong>Önemli sonuç:</strong> En iyi sunucu, teknik özellikleri en
+yüksek olan değil; uygulamanın ihtiyaçlarını güvenilir ve sürdürülebilir
+biçimde karşılayan sunucudur.</p>
+<h2 id="8-sunucu-seçimi-için-kontrol-listesi">8. Sunucu seçimi için
+kontrol listesi</h2>
+<table>
+<thead>
+<tr>
+<th>Kontrol</th>
+<th>Araştırılması gereken bilgi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>İşlemci modeli ve nesli açıklanıyor mu?</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>vCPU kaynakları paylaşımlı mı, ayrılmış mı?</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Sürekli kullanım sınırları var mı?</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Bellek kapasitesi ve olası sınırlar açık mı?</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>Depolama türü ve performans sınırları belirtiliyor mu?</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>Snapshot ve yedekleme hizmetleri nasıl çalışıyor?</td>
+</tr>
+<tr>
+<td>Ağ</td>
+<td>Bağlantı hızı ve trafik kotası nedir?</td>
+</tr>
+<tr>
+<td>Ağ</td>
+<td>IPv4 ve IPv6 desteği nasıl sunuluyor?</td>
+</tr>
+<tr>
+<td>Konum</td>
+<td>Veri merkezi hedef kullanıcılara uygun mu?</td>
+</tr>
+<tr>
+<td>Ölçekleme</td>
+<td>CPU, RAM ve disk sonradan artırılabiliyor mu?</td>
+</tr>
+<tr>
+<td>Güvenilirlik</td>
+<td>Hizmet kesintisi ve kurtarma koşulları neler?</td>
+</tr>
+</tbody>
+</table>
+<p>Bu soruların hepsinin yanıtı satış sayfasında bulunmayabilir.
+Gerekirse sağlayıcının teknik belgelerini, hizmet koşullarını ve destek
+kanallarını incelemeliyiz.</p>
+<h2 id="9-bölüm-özeti">9. Bölüm özeti</h2>
+<ol type="1">
+<li><strong>CPU sayısı, işlemci performansının tamamını
+açıklamaz.</strong></li>
+<li><strong>RAM kullanımını değerlendirirken Linux'un önbellek
+yönetimini anlamak gerekir.</strong></li>
+<li><strong>Disk kapasitesi ile disk performansı farklı
+kavramlardır.</strong></li>
+<li><strong>Ağ bağlantısının hızı, kullanıcıların yaşayacağı gecikmeyi
+tek başına belirlemez.</strong></li>
+<li><strong>Sunucu kaynakları birbirleriyle ilişkili
+çalışır.</strong></li>
+<li><strong>Kaynak seçimi, uygulamanın gerçek iş yüküne
+dayanmalıdır.</strong></li>
+</ol>
+<p>Bir sonraki değerlendirmemizde bu bilgileri kullanarak farklı sunucu
+paketlerinin nasıl karşılaştırılacağını daha sistematik biçimde ele
+alabiliriz.</p>
+<label class="check"><input data-progress="0-1" type="checkbox"/><span>Bu konunun ön koşullarını, uygulamasını ve kabul ölçütünü doğruladım.</span></label><p aria-live="polite" class="status">İşaretleme yalnızca bu tarayıcıda saklanır.</p><nav aria-label="Önceki ve sonraki konu" class="nav-bottom"><a href="../01-hardware-selection/01-sunucu-turleri-ve-aralarindaki-farklar.html">← Önceki konu</a><a href="../01-hardware-selection/03-sunucu-saglayicisi-secimi.html">Sonraki konu →</a></nav><footer class="foot">Debian 13 odaklı bağımsız teknik dokümantasyon. İşlemleri uygulamadan önce sunucu durumunu, resmî belgeleri ve geri dönüş yolunu doğrulayın.</footer></main><nav aria-label="Sayfa içeriği" class="toc"><div class="side-heading">BU SAYFADA</div><a href="#amac">Amaç</a><a href="#onkosul">Ön koşullar</a><a href="#terimler">Terimler</a><a href="#uygulama">Uygulama</a><a href="#dogrulama">Doğrulama</a><a href="#geri">Geri dönüş</a></nav></div><script defer="" src="../assets/app.js"></script><dialog aria-labelledby="term-heading" class="term-dialog" id="term-dialog"><div class="term-dialog-header"><h2 id="term-heading" tabindex="-1">Terim</h2><button aria-label="Sözlüğü kapat" id="term-close" type="button">Kapat ×</button></div><div id="term-description"></div><p class="term-dialog-foot"><a href="#" id="term-all">Sözlüğün tamamını aç</a></p></dialog><script defer="" src="../assets/glossary.js"></script></body></html>

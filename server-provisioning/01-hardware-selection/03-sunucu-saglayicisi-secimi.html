@@ -1,3 +1,786 @@
 <!DOCTYPE html>
 
-<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Django için Debian 13 sunucu hazırlama kılavuzu" name="description"/><title>Sunucu sağlayıcısı seçimi | Django Sunucu Kılavuzu</title><link href="../assets/style.css" rel="stylesheet"/></head><body data-depth="1"><a class="skip" href="#content">İçeriğe geç</a><header class="top"><button aria-controls="sidebar" aria-expanded="false" class="menu" id="menu" type="button">Menü</button><a class="brand" href="../index.html">Django Sunucu Kılavuzu</a><span class="small">Debian 13 · GitHub Pages</span></header><div class="layout"><aside aria-label="Dokümantasyon menüsü" class="sidebar" id="sidebar"><label class="side-heading" for="search">KILAVUZDA ARA</label><a class="glossary-link" href="../glossary.html">Terimler sözlüğü</a><input autocomplete="off" class="search" id="search" placeholder="Konu ara..." type="search"/><div aria-live="polite" class="search-results" id="results"></div><a class="" href="../index.html">Genel bakış ve yol haritası</a><div class="side-heading">01 · Sunucu ve altyapı seçimi</div><a class="" href="../01-hardware-selection/index.html">Aşama özeti</a><a class="" href="../01-hardware-selection/01-sunucu-turleri-ve-aralarindaki-farklar.html">01. Sunucu türleri ve aralarındaki farklar</a><a class="" href="../01-hardware-selection/02-cpu-ram-disk-ve-ag-kaynaklari.html">02. CPU, RAM, disk ve ağ kaynakları</a><a aria-current="page" class="active" href="../01-hardware-selection/03-sunucu-saglayicisi-secimi.html">03. Sunucu sağlayıcısı seçimi</a><a class="" href="../01-hardware-selection/04-debian-13-isletim-sistemi-secimi.html">04. Debian 13 işletim sistemi seçimi</a><a class="" href="../01-hardware-selection/05-sunucuyu-olusturma.html">05. Sunucuyu oluşturma</a><a class="" href="../01-hardware-selection/06-ipv4-ipv6-ve-erisim-bilgileri.html">06. IPv4, IPv6 ve erişim bilgileri</a><a class="" href="../01-hardware-selection/07-i-s-yuku-ve-kapasite-gereksinimlerinin-belirlenmesi.html">07. İş yükü ve kapasite gereksinimlerinin belirlenmesi</a><a class="" href="../01-hardware-selection/08-sorumluluk-paylasimi-sla-ve-veri-yerlesimi.html">08. Sorumluluk paylaşımı, SLA ve veri yerleşimi</a><div class="side-heading">02 · İlk erişim ve kullanıcı yönetimi</div><a class="" href="../02-os-selection/index.html">Aşama özeti</a><a class="" href="../02-os-selection/01-ssh-nasil-calisir.html">01. SSH nasıl çalışır?</a><a class="" href="../02-os-selection/02-i-lk-ssh-baglantisi.html">02. İlk SSH bağlantısı</a><a class="" href="../02-os-selection/03-root-hesabinin-gorevleri-ve-riskleri.html">03. root hesabının görevleri ve riskleri</a><a class="" href="../02-os-selection/04-yonetici-kullanicisi-olusturma.html">04. Yönetici kullanıcısı oluşturma</a><a class="" href="../02-os-selection/05-sudo-yetkileri.html">05. sudo yetkileri</a><a class="" href="../02-os-selection/06-ssh-anahtari-olusturma.html">06. SSH anahtarı oluşturma</a><a class="" href="../02-os-selection/07-ssh-anahtariyla-baglanma.html">07. SSH anahtarıyla bağlanma</a><a class="" href="../02-os-selection/08-ssh-yapilandirmasini-guvenli-kilma.html">08. SSH yapılandırmasını güvenli kılma</a><a class="" href="../02-os-selection/09-root-ssh-ve-parola-girisini-kisitlama.html">09. root SSH ve parola girişini kısıtlama</a><a class="" href="../02-os-selection/10-kurtarma-konsolu-ve-baglanti-kaybina-hazirlik.html">10. Kurtarma konsolu ve bağlantı kaybına hazırlık</a><a class="" href="../02-os-selection/11-ssh-kimlik-dogrulama-yontemleri-ve-etkin-yapilandirma.html">11. SSH kimlik doğrulama yöntemleri ve etkin yapılandırma</a><div class="side-heading">03 · İşletim sistemi güvenliği</div><a class="" href="../03-initial-hardening/index.html">Aşama özeti</a><a class="" href="../03-initial-hardening/01-paketleri-guncelleme.html">01. Paketleri güncelleme</a><a class="" href="../03-initial-hardening/02-otomatik-guvenlik-guncellemeleri.html">02. Otomatik güvenlik güncellemeleri</a><a class="" href="../03-initial-hardening/03-nftables-veya-ufw-secimi.html">03. nftables veya UFW seçimi</a><a class="" href="../03-initial-hardening/04-acik-portlari-belirleme.html">04. Açık portları belirleme</a><a class="" href="../03-initial-hardening/05-ssh-erisimini-koruma.html">05. SSH erişimini koruma</a><a class="" href="../03-initial-hardening/06-fail2ban-degerlendirmesi.html">06. Fail2ban değerlendirmesi</a><a class="" href="../03-initial-hardening/07-gereksiz-servisleri-kapatma.html">07. Gereksiz servisleri kapatma</a><a class="" href="../03-initial-hardening/08-saat-senkronizasyonu.html">08. Saat senkronizasyonu</a><a class="" href="../03-initial-hardening/09-sistem-ve-guvenlik-gunlukleri.html">09. Sistem ve güvenlik günlükleri</a><a class="" href="../03-initial-hardening/10-apt-depo-kaynaklari-ve-paket-guven-zinciri.html">10. APT depo kaynakları ve paket güven zinciri</a><a class="" href="../03-initial-hardening/11-guvenlik-temel-cizgisi-ve-yeniden-baslatma-dogrulamasi.html">11. Güvenlik temel çizgisi ve yeniden başlatma doğrulaması</a><div class="side-heading">04 · İzleme, bakım ve kurtarma</div><a class="" href="../04-operations-recovery/index.html">Aşama özeti</a><a class="" href="../04-operations-recovery/01-disk-ve-dosya-sistemi.html">01. Disk ve dosya sistemi</a><a class="" href="../04-operations-recovery/02-dosya-izinleri-ve-sahiplik.html">02. Dosya izinleri ve sahiplik</a><a class="" href="../04-operations-recovery/03-systemd-servis-yonetimi.html">03. systemd servis yönetimi</a><a class="" href="../04-operations-recovery/04-cpu-ram-ve-disk-izleme.html">04. CPU, RAM ve disk izleme</a><a class="" href="../04-operations-recovery/05-journalctl-gunluk-incelemesi.html">05. journalctl günlük incelemesi</a><a class="" href="../04-operations-recovery/06-yedekleme-stratejisi.html">06. Yedekleme stratejisi</a><a class="" href="../04-operations-recovery/07-snapshot-degerlendirmesi.html">07. Snapshot değerlendirmesi</a><a class="" href="../04-operations-recovery/08-yedek-geri-yukleme-testi.html">08. Yedek geri yükleme testi</a><a class="" href="../04-operations-recovery/09-kurtarma-ve-acil-erisim.html">09. Kurtarma ve acil erişim</a><a class="" href="../04-operations-recovery/10-yedekleme-kapsami-sifreleme-ve-saklama-politikasi.html">10. Yedekleme kapsamı, şifreleme ve saklama politikası</a><a class="" href="../04-operations-recovery/11-degisiklik-yonetimi-ve-sistem-envanteri.html">11. Değişiklik yönetimi ve sistem envanteri</a><div class="side-heading">05 · Ağ, DNS ve HTTPS hazırlığı</div><a class="" href="../05-network-dns/index.html">Aşama özeti</a><a class="" href="../05-network-dns/01-ip-ve-dns-kavramlari.html">01. IP ve DNS kavramları</a><a class="" href="../05-network-dns/02-alan-adi-ve-alt-alan-adi-plani.html">02. Alan adı ve alt alan adı planı</a><a class="" href="../05-network-dns/03-dns-kayitlari.html">03. DNS kayıtları</a><a class="" href="../05-network-dns/04-http-ve-https.html">04. HTTP ve HTTPS</a><a class="" href="../05-network-dns/05-reverse-proxy-kavrami.html">05. Reverse proxy kavramı</a><a class="" href="../05-network-dns/06-nginx-degerlendirmesi.html">06. Nginx değerlendirmesi</a><a class="" href="../05-network-dns/07-tls-ve-let-s-encrypt.html">07. TLS ve Let’s Encrypt</a><a class="" href="../05-network-dns/08-web-portlarini-duzenleme.html">08. Web portlarını düzenleme</a><a class="" href="../05-network-dns/09-dns-cozumleme-zinciri-ve-ttl-davranisi.html">09. DNS çözümleme zinciri ve TTL davranışı</a><a class="" href="../05-network-dns/10-tls-sertifika-yasam-dongusu-ve-yenileme-testi.html">10. TLS sertifika yaşam döngüsü ve yenileme testi</a><div class="side-heading">06 · Python ve Django öncesi hazırlık</div><a class="" href="../06-python-readiness/index.html">Aşama özeti</a><a class="" href="../06-python-readiness/01-python-surum-uyumlulugu.html">01. Python sürüm uyumluluğu</a><a class="" href="../06-python-readiness/02-python-sistem-paketleri.html">02. Python sistem paketleri</a><a class="" href="../06-python-readiness/03-venv-sanal-ortam.html">03. venv sanal ortam</a><a class="" href="../06-python-readiness/04-git-kurulumu.html">04. Git kurulumu</a><a class="" href="../06-python-readiness/05-github-uzerinden-kod-aktarimi.html">05. GitHub üzerinden kod aktarımı</a><a class="" href="../06-python-readiness/06-proje-dizin-yapisi.html">06. Proje dizin yapısı</a><a class="" href="../06-python-readiness/07-uygulama-servis-hesabi.html">07. Uygulama servis hesabı</a><a class="" href="../06-python-readiness/08-dosya-sahipligi-ve-izinleri.html">08. Dosya sahipliği ve izinleri</a><a class="" href="../06-python-readiness/09-ortam-degiskenleri-ve-sirlar.html">09. Ortam değişkenleri ve sırlar</a><a class="" href="../06-python-readiness/10-postgresql-ihtiyacini-degerlendirme.html">10. PostgreSQL ihtiyacını değerlendirme</a><a class="" href="../06-python-readiness/11-python-bagimlilik-kilitleme-ve-tekrarlanabilir-kurulum.html">11. Python bağımlılık kilitleme ve tekrarlanabilir kurulum</a><a class="" href="../06-python-readiness/12-uretim-dagitim-hesabi-sirlar-ve-geri-alma-plani.html">12. Üretim dağıtım hesabı, sırlar ve geri alma planı</a></aside><main class="doc" id="content"><div class="crumb"><a href="../index.html">Yol haritası</a> / <a href="index.html">Sunucu ve altyapı seçimi</a> / 03</div><h1>Sunucu sağlayıcısı seçimi</h1><div class="meta"><span class="pill">Aşama 1</span><span class="pill">Konu 1.3</span><span class="pill">Debian 13</span></div><p class="lead">Hetzner, OVHcloud, DigitalOcean gibi sağlayıcılarda kurtarma konsolu, yedek, bölge ve fiyatı karşılaştır.</p><h2 id="amac">Amaç ve bağlam</h2><p>Hetzner, OVHcloud, DigitalOcean gibi sağlayıcılarda kurtarma konsolu, yedek, bölge ve fiyatı karşılaştır.</p><p>Bu başlık, <strong>sunucu ve altyapı seçimi</strong> kapsamındaki hazırlık kararlarından biridir. Yapılacak işlem, sistemin mevcut durumuna göre uygulanmalıdır; komutların bir bölümünün yalnızca bilgi topladığı, diğerlerinin kalıcı değişiklik yaptığı unutulmamalıdır.</p><h2 id="onkosul">Ön koşullar</h2><ul><li>Hedef sunucu ve işletim sistemi sürümü bilinmeli.</li><li>İşlem için gerekli hesap ve yetkiler doğrulanmalı.</li><li>Yapılandırma değiştirilecekse mevcut değerler kaydedilmeli.</li><li>Bağlantıyı veya sistemi etkileyebilecek işlemlerde kurtarma erişimi hazır olmalı.</li></ul><h2 id="terimler">İlgili teknik terimler</h2><p>Bu aşamada sık karşılaşılan kavramlar aşağıdadır. İlgili konuya göre gerekli terimleri öncelikle inceleyin.</p><dl class="glossary"><dt>VPS</dt><dd>Virtual Private Server; sanallaştırılmış kaynaklarla sunulan sunucu.</dd><dt>VDS</dt><dd>Virtual Dedicated Server; kaynak ayrımı sağlayıcıya göre değişebilen ticari ad.</dd><dt>vCPU</dt><dd>Sanal makineye sunulan mantıksal işlemci kapasitesi.</dd><dt>RAM</dt><dd>Çalışan programların kullandığı geçici bellek.</dd><dt>NVMe</dt><dd>Yüksek performanslı depolama erişim protokolü.</dd><dt>IPv4</dt><dd>32 bitlik IP adresleme sürümü.</dd><dt>IPv6</dt><dd>128 bitlik IP adresleme sürümü.</dd><dt>CIDR</dt><dd>IP ağ önekini /24 gibi gösteren adresleme yöntemi.</dd><dt>KVM</dt><dd>Linux çekirdeği temelli sanallaştırma altyapısı.</dd><dt>İmaj</dt><dd>Hazır işletim sistemi görüntüsü.</dd><dt>Hypervisor</dt><dd>Sanal makinelerin kaynaklarını yöneten sanallaştırma katmanı.</dd></dl><h2 id="uygulama">Uygulama yaklaşımı</h2><p>Bu konu bir karar veya mimari değerlendirme gerektirir. Sağlayıcı belgelerini ve sistem envanterini kullanarak seçeneğinizi kaydedin. İlgili yapılandırmayı sonraki uygulama adımına geçmeden doğrulayın.</p><div class="callout warn"><strong>Sık karşılaşılan hata</strong><p>Yalnızca en düşük aylık fiyatı karşılaştırma.</p></div><h2 id="dogrulama">Doğrulama ve kabul ölçütü</h2><div class="callout"><strong>Beklenen sonuç</strong><p>Konsol erişimi, kurtarma modu ve yedek maliyeti tekliften doğrulanmalı.</p></div><ol><li>İşlem öncesi ve sonrası durumu karşılaştırın.</li><li>İlgili komut hata verdiyse ilerlemeyi tamamlandı olarak işaretlemeyin.</li><li>Bağlantı veya servis ayarı değiştiyse yeni oturum ve yeniden başlatma davranışını gerektiğinde test edin.</li><li>Doğrulama sonucunu sunucu envanterine kaydedin.</li></ol><h2 id="geri">Hata ve geri dönüş</h2><p>İşlem başarısızsa önce hata çıktısını ve sistem günlüklerini inceleyin. Değişiklik yapılmışsa önceki yapılandırmayı geri yükleyin; SSH veya ağ erişimi kaybolduysa sağlayıcının konsol/kurtarma kanalını kullanın. Sorunun nedeni belirlenmeden aynı değişikliği tekrar tekrar uygulamayın.</p><label class="check"><input data-progress="0-2" type="checkbox"/><span>Bu konunun ön koşullarını, uygulamasını ve kabul ölçütünü doğruladım.</span></label><p aria-live="polite" class="status">İşaretleme yalnızca bu tarayıcıda saklanır.</p><nav aria-label="Önceki ve sonraki konu" class="nav-bottom"><a href="../01-hardware-selection/02-cpu-ram-disk-ve-ag-kaynaklari.html">← Önceki konu</a><a href="../01-hardware-selection/04-debian-13-isletim-sistemi-secimi.html">Sonraki konu →</a></nav><footer class="foot">Debian 13 odaklı bağımsız teknik dokümantasyon. İşlemleri uygulamadan önce sunucu durumunu, resmî belgeleri ve geri dönüş yolunu doğrulayın.</footer></main><nav aria-label="Sayfa içeriği" class="toc"><div class="side-heading">BU SAYFADA</div><a href="#amac">Amaç</a><a href="#onkosul">Ön koşullar</a><a href="#terimler">Terimler</a><a href="#uygulama">Uygulama</a><a href="#dogrulama">Doğrulama</a><a href="#geri">Geri dönüş</a></nav></div><script defer="" src="../assets/app.js"></script><dialog aria-labelledby="term-heading" class="term-dialog" id="term-dialog"><div class="term-dialog-header"><h2 id="term-heading" tabindex="-1">Terim</h2><button aria-label="Sözlüğü kapat" id="term-close" type="button">Kapat ×</button></div><div id="term-description"></div><p class="term-dialog-foot"><a href="#" id="term-all">Sözlüğün tamamını aç</a></p></dialog><script defer="" src="../assets/glossary.js"></script></body></html>
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Django için Debian 13 sunucu hazırlama kılavuzu" name="description"/><title>Sunucu sağlayıcısı seçimi | Django Sunucu Kılavuzu</title><link href="../assets/style.css" rel="stylesheet"/></head><body data-depth="1"><a class="skip" href="#content">İçeriğe geç</a><header class="top"><button aria-controls="sidebar" aria-expanded="false" class="menu" id="menu" type="button">Menü</button><a class="brand" href="../index.html">Django Sunucu Kılavuzu</a><span class="small">Debian 13 · GitHub Pages</span></header><div class="layout"><aside aria-label="Dokümantasyon menüsü" class="sidebar" id="sidebar"><label class="side-heading" for="search">KILAVUZDA ARA</label><a class="glossary-link" href="../glossary.html">Terimler sözlüğü</a><input autocomplete="off" class="search" id="search" placeholder="Konu ara..." type="search"/><div aria-live="polite" class="search-results" id="results"></div><a class="" href="../index.html">Genel bakış ve yol haritası</a><div class="side-heading">01 · Sunucu ve altyapı seçimi</div><a class="" href="../01-hardware-selection/index.html">Aşama özeti</a><a class="" href="../01-hardware-selection/01-sunucu-turleri-ve-aralarindaki-farklar.html">01. Sunucu türleri ve aralarındaki farklar</a><a class="" href="../01-hardware-selection/02-cpu-ram-disk-ve-ag-kaynaklari.html">02. CPU, RAM, disk ve ağ kaynakları</a><a aria-current="page" class="active" href="../01-hardware-selection/03-sunucu-saglayicisi-secimi.html">03. Sunucu sağlayıcısı seçimi</a><a class="" href="../01-hardware-selection/04-isletim-sistemi-secimi.html">04. İşletim sistemi seçimi</a><a class="" href="../01-hardware-selection/05-sunucuyu-olusturma.html">05. Sunucuyu oluşturma</a><a class="" href="../01-hardware-selection/06-ipv4-ipv6-ve-erisim-bilgileri.html">06. IPv4, IPv6 ve erişim bilgileri</a><a class="" href="../01-hardware-selection/07-i-s-yuku-ve-kapasite-gereksinimlerinin-belirlenmesi.html">07. İş yükü ve kapasite gereksinimlerinin belirlenmesi</a><a class="" href="../01-hardware-selection/08-sorumluluk-paylasimi-sla-ve-veri-yerlesimi.html">08. Sorumluluk paylaşımı, SLA ve veri yerleşimi</a><div class="side-heading">02 · İlk erişim ve kullanıcı yönetimi</div><a class="" href="../02-os-selection/index.html">Aşama özeti</a><a class="" href="../02-os-selection/01-ssh-nasil-calisir.html">01. SSH nasıl çalışır?</a><a class="" href="../02-os-selection/02-i-lk-ssh-baglantisi.html">02. İlk SSH bağlantısı</a><a class="" href="../02-os-selection/03-root-hesabinin-gorevleri-ve-riskleri.html">03. root hesabının görevleri ve riskleri</a><a class="" href="../02-os-selection/04-yonetici-kullanicisi-olusturma.html">04. Yönetici kullanıcısı oluşturma</a><a class="" href="../02-os-selection/05-sudo-yetkileri.html">05. sudo yetkileri</a><a class="" href="../02-os-selection/06-ssh-anahtari-olusturma.html">06. SSH anahtarı oluşturma</a><a class="" href="../02-os-selection/07-ssh-anahtariyla-baglanma.html">07. SSH anahtarıyla bağlanma</a><a class="" href="../02-os-selection/08-ssh-yapilandirmasini-guvenli-kilma.html">08. SSH yapılandırmasını güvenli kılma</a><a class="" href="../02-os-selection/09-root-ssh-ve-parola-girisini-kisitlama.html">09. root SSH ve parola girişini kısıtlama</a><a class="" href="../02-os-selection/10-kurtarma-konsolu-ve-baglanti-kaybina-hazirlik.html">10. Kurtarma konsolu ve bağlantı kaybına hazırlık</a><a class="" href="../02-os-selection/11-ssh-kimlik-dogrulama-yontemleri-ve-etkin-yapilandirma.html">11. SSH kimlik doğrulama yöntemleri ve etkin yapılandırma</a><div class="side-heading">03 · İşletim sistemi güvenliği</div><a class="" href="../03-initial-hardening/index.html">Aşama özeti</a><a class="" href="../03-initial-hardening/01-paketleri-guncelleme.html">01. Paketleri güncelleme</a><a class="" href="../03-initial-hardening/02-otomatik-guvenlik-guncellemeleri.html">02. Otomatik güvenlik güncellemeleri</a><a class="" href="../03-initial-hardening/03-nftables-veya-ufw-secimi.html">03. nftables veya UFW seçimi</a><a class="" href="../03-initial-hardening/04-acik-portlari-belirleme.html">04. Açık portları belirleme</a><a class="" href="../03-initial-hardening/05-ssh-erisimini-koruma.html">05. SSH erişimini koruma</a><a class="" href="../03-initial-hardening/06-fail2ban-degerlendirmesi.html">06. Fail2ban değerlendirmesi</a><a class="" href="../03-initial-hardening/07-gereksiz-servisleri-kapatma.html">07. Gereksiz servisleri kapatma</a><a class="" href="../03-initial-hardening/08-saat-senkronizasyonu.html">08. Saat senkronizasyonu</a><a class="" href="../03-initial-hardening/09-sistem-ve-guvenlik-gunlukleri.html">09. Sistem ve güvenlik günlükleri</a><a class="" href="../03-initial-hardening/10-apt-depo-kaynaklari-ve-paket-guven-zinciri.html">10. APT depo kaynakları ve paket güven zinciri</a><a class="" href="../03-initial-hardening/11-guvenlik-temel-cizgisi-ve-yeniden-baslatma-dogrulamasi.html">11. Güvenlik temel çizgisi ve yeniden başlatma doğrulaması</a><div class="side-heading">04 · İzleme, bakım ve kurtarma</div><a class="" href="../04-operations-recovery/index.html">Aşama özeti</a><a class="" href="../04-operations-recovery/01-disk-ve-dosya-sistemi.html">01. Disk ve dosya sistemi</a><a class="" href="../04-operations-recovery/02-dosya-izinleri-ve-sahiplik.html">02. Dosya izinleri ve sahiplik</a><a class="" href="../04-operations-recovery/03-systemd-servis-yonetimi.html">03. systemd servis yönetimi</a><a class="" href="../04-operations-recovery/04-cpu-ram-ve-disk-izleme.html">04. CPU, RAM ve disk izleme</a><a class="" href="../04-operations-recovery/05-journalctl-gunluk-incelemesi.html">05. journalctl günlük incelemesi</a><a class="" href="../04-operations-recovery/06-yedekleme-stratejisi.html">06. Yedekleme stratejisi</a><a class="" href="../04-operations-recovery/07-snapshot-degerlendirmesi.html">07. Snapshot değerlendirmesi</a><a class="" href="../04-operations-recovery/08-yedek-geri-yukleme-testi.html">08. Yedek geri yükleme testi</a><a class="" href="../04-operations-recovery/09-kurtarma-ve-acil-erisim.html">09. Kurtarma ve acil erişim</a><a class="" href="../04-operations-recovery/10-yedekleme-kapsami-sifreleme-ve-saklama-politikasi.html">10. Yedekleme kapsamı, şifreleme ve saklama politikası</a><a class="" href="../04-operations-recovery/11-degisiklik-yonetimi-ve-sistem-envanteri.html">11. Değişiklik yönetimi ve sistem envanteri</a><div class="side-heading">05 · Ağ, DNS ve HTTPS hazırlığı</div><a class="" href="../05-network-dns/index.html">Aşama özeti</a><a class="" href="../05-network-dns/01-ip-ve-dns-kavramlari.html">01. IP ve DNS kavramları</a><a class="" href="../05-network-dns/02-alan-adi-ve-alt-alan-adi-plani.html">02. Alan adı ve alt alan adı planı</a><a class="" href="../05-network-dns/03-dns-kayitlari.html">03. DNS kayıtları</a><a class="" href="../05-network-dns/04-http-ve-https.html">04. HTTP ve HTTPS</a><a class="" href="../05-network-dns/05-reverse-proxy-kavrami.html">05. Reverse proxy kavramı</a><a class="" href="../05-network-dns/06-nginx-degerlendirmesi.html">06. Nginx değerlendirmesi</a><a class="" href="../05-network-dns/07-tls-ve-let-s-encrypt.html">07. TLS ve Let’s Encrypt</a><a class="" href="../05-network-dns/08-web-portlarini-duzenleme.html">08. Web portlarını düzenleme</a><a class="" href="../05-network-dns/09-dns-cozumleme-zinciri-ve-ttl-davranisi.html">09. DNS çözümleme zinciri ve TTL davranışı</a><a class="" href="../05-network-dns/10-tls-sertifika-yasam-dongusu-ve-yenileme-testi.html">10. TLS sertifika yaşam döngüsü ve yenileme testi</a><div class="side-heading">06 · Python ve Django öncesi hazırlık</div><a class="" href="../06-python-readiness/index.html">Aşama özeti</a><a class="" href="../06-python-readiness/01-python-surum-uyumlulugu.html">01. Python sürüm uyumluluğu</a><a class="" href="../06-python-readiness/02-python-sistem-paketleri.html">02. Python sistem paketleri</a><a class="" href="../06-python-readiness/03-venv-sanal-ortam.html">03. venv sanal ortam</a><a class="" href="../06-python-readiness/04-git-kurulumu.html">04. Git kurulumu</a><a class="" href="../06-python-readiness/05-github-uzerinden-kod-aktarimi.html">05. GitHub üzerinden kod aktarımı</a><a class="" href="../06-python-readiness/06-proje-dizin-yapisi.html">06. Proje dizin yapısı</a><a class="" href="../06-python-readiness/07-uygulama-servis-hesabi.html">07. Uygulama servis hesabı</a><a class="" href="../06-python-readiness/08-dosya-sahipligi-ve-izinleri.html">08. Dosya sahipliği ve izinleri</a><a class="" href="../06-python-readiness/09-ortam-degiskenleri-ve-sirlar.html">09. Ortam değişkenleri ve sırlar</a><a class="" href="../06-python-readiness/10-postgresql-ihtiyacini-degerlendirme.html">10. PostgreSQL ihtiyacını değerlendirme</a><a class="" href="../06-python-readiness/11-python-bagimlilik-kilitleme-ve-tekrarlanabilir-kurulum.html">11. Python bağımlılık kilitleme ve tekrarlanabilir kurulum</a><a class="" href="../06-python-readiness/12-uretim-dagitim-hesabi-sirlar-ve-geri-alma-plani.html">12. Üretim dağıtım hesabı, sırlar ve geri alma planı</a></aside><main class="doc" id="content"><div class="crumb"><a href="../index.html">Yol haritası</a> / <a href="index.html">Sunucu ve altyapı seçimi</a> / 03</div><h1>Sunucu sağlayıcısı seçimi</h1><div class="meta"><span class="pill">Aşama 1</span><span class="pill">Konu 1.3</span><span class="pill">Debian 13</span></div>
+<p>Bir sunucu sağlayıcısı seçmek, yalnızca uygun fiyatlı bir VPS veya
+güçlü donanıma sahip bir fiziksel sunucu bulmak değildir. Aynı zamanda
+uygulamanın çalışacağı altyapıyı, hizmetin sürekliliğini, güvenlik
+sorumluluklarını, teknik destek olanaklarını ve gelecekte
+karşılaşılabilecek sorunların nasıl çözüleceğini belirlemektir.</p>
+<p>Önceki bölümlerde sunucu türlerini ve CPU, RAM, disk, ağ gibi temel
+kaynakları inceledik. Artık bu bilgileri kullanarak sağlayıcıları teknik
+ve operasyonel açıdan değerlendirebiliriz.</p>
+<p>Örneğin iki sağlayıcı aynı özelliklerde bir sunucu sunabilir:</p>
+<ul>
+<li>4 vCPU</li>
+<li>8 GB RAM</li>
+<li>100 GB NVMe SSD</li>
+<li>1 Gbit/s ağ bağlantısı</li>
+</ul>
+<p>Buna rağmen hizmetlerin güvenilirliği, performansı, fiyatlandırması
+ve kurtarma olanakları birbirinden önemli ölçüde farklı olabilir.</p>
+<p>Bir sağlayıcı otomatik yedekleme sunarken diğeri yalnızca manuel
+snapshot oluşturmanıza izin verebilir. Birinde sunucuya erişiminizi
+kaybettiğinizde web konsolundan müdahale edebilirken diğerinde teknik
+desteğe başvurmanız gerekebilir.</p>
+<p>Dolayısıyla <strong>sunucu seçimi teknik kaynaklarla, sağlayıcı
+seçimi ise bu kaynakların hangi koşullarda sunulduğuyla
+ilgilidir.</strong></p>
+<p>Bu bölümün amacı belirli bir şirketi önermek değil, farklı
+sağlayıcıları bilinçli biçimde değerlendirebilmek için gerekli bilgileri
+kazandırmaktır.</p>
+<h2 id="1-sunucu-sağlayıcısı-seçimi-neden-önemlidir">1. Sunucu
+sağlayıcısı seçimi neden önemlidir?</h2>
+<p>Bir Django uygulaması geliştirdiğimizi düşünelim. Uygulamamız
+başlangıçta az sayıda kullanıcıya hizmet veriyor olabilir. Ancak zaman
+içinde kullanıcı sayısı artabilir, veritabanı büyüyebilir ve uygulamanın
+erişilebilirliği daha önemli hâle gelebilir.</p>
+<p>Bu süreçte sağlayıcının sunduğu hizmetler doğrudan etkili olur.</p>
+<ol type="1">
+<li>Uygulamanın daha fazla RAM'e ihtiyacı olduğunda sunucuyu
+büyütebilmemiz gerekir.</li>
+<li>İşletim sistemi açılmadığında kurtarma araçlarına
+erişebilmeliyiz.</li>
+<li>Donanım arızası yaşandığında sağlayıcının nasıl müdahale edeceğini
+bilmeliyiz.</li>
+<li>Sunucuyu başka bir sağlayıcıya taşımak istediğimizde verilerimizi
+alabilmeliyiz.</li>
+<li>Beklenmedik ücretlerle karşılaşmamak için fiyatlandırma koşullarını
+önceden anlamalıyız.</li>
+</ol>
+<p>Bunların hiçbiri yalnızca CPU veya RAM miktarından anlaşılamaz.</p>
+<h3 id="11-sağlayıcı-seçiminin-üç-boyutu">1.1. Sağlayıcı seçiminin üç
+boyutu</h3>
+<table>
+<thead>
+<tr>
+<th>Boyut</th>
+<th>Değerlendirilen konu</th>
+<th>Temel soru</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teknik yeterlilik</td>
+<td>Donanım, ağ, depolama, sanallaştırma</td>
+<td>İhtiyacımız olan kaynakları sağlayabiliyor mu?</td>
+</tr>
+<tr>
+<td>Operasyonel güvenilirlik</td>
+<td>Kesintiler, bakım, kurtarma, destek</td>
+<td>Sorun çıktığında hizmet nasıl sürdürülecek?</td>
+</tr>
+<tr>
+<td>Ticari sürdürülebilirlik</td>
+<td>Fiyat, sözleşme, veri taşınabilirliği</td>
+<td>Bu hizmeti uzun vadede kullanabilir miyiz?</td>
+</tr>
+</tbody>
+</table>
+<p>Bir sağlayıcının yalnızca bir alanda güçlü olması yeterli değildir.
+Çok ekonomik bir sunucu, yetersiz kurtarma olanakları nedeniyle kritik
+bir uygulama için uygun olmayabilir. Benzer şekilde oldukça güvenilir
+bir bulut platformu, küçük bir proje için gereğinden fazla karmaşık ve
+maliyetli olabilir.</p>
+<p><strong>Temel ilke:</strong> En iyi sağlayıcı, herkes için aynı
+şirket değildir. Projenin teknik ihtiyaçlarını, risklerini ve bütçesini
+en uygun koşullarda karşılayan sağlayıcıdır.</p>
+<hr/>
+<h2 id="2-sunucu-sağlayıcısı-türleri">2. Sunucu sağlayıcısı türleri</h2>
+<p>Sunucu sağlayıcıları yalnızca VPS veya fiziksel sunucu satan
+şirketlerden oluşmaz. Farklı hizmet modelleri, farklı yönetim
+sorumlulukları ve maliyet yapıları sunar.</p>
+<h3 id="21-geleneksel-hosting-sağlayıcıları">2.1. Geleneksel hosting
+sağlayıcıları</h3>
+<p>Geleneksel hosting şirketleri genellikle şu hizmetleri sunar:</p>
+<ul>
+<li>Paylaşımlı web hosting</li>
+<li>VPS veya VDS</li>
+<li>Fiziksel sunucu kiralama</li>
+<li>Alan adı ve DNS hizmetleri</li>
+<li>E-posta barındırma</li>
+<li>Yönetilen sunucu hizmetleri</li>
+</ul>
+<p>Bu şirketlerin bazıları yalnızca kendi veri merkezlerini kullanırken
+bazıları başka altyapı sağlayıcılarından hizmet alabilir. Bir şirketin
+VPS satması, fiziksel sunucuların mutlaka kendisine ait olduğu anlamına
+gelmez.</p>
+<p>Bu ayrım önemlidir çünkü altyapının sahibi ile hizmeti satan şirket
+farklı olabilir.</p>
+<p><strong>Araştırılması gerekenler:</strong></p>
+<ul>
+<li>Hizmeti doğrudan sağlayan şirket kim?</li>
+<li>Fiziksel altyapı kimin kontrolünde?</li>
+<li>Donanım arızasında hangi şirket müdahale ediyor?</li>
+<li>Teknik destek hangi konulardan sorumlu?</li>
+<li>Hizmet başka bir sağlayıcıdan yeniden mi satılıyor?</li>
+</ul>
+<p>Yeniden satış modeli tek başına olumsuz değildir. Ancak
+sorumlulukların açık olması gerekir.</p>
+<h3 id="22-bulut-altyapısı-sağlayıcıları">2.2. Bulut altyapısı
+sağlayıcıları</h3>
+<p>Bulut sağlayıcıları genellikle API üzerinden yönetilebilen, otomasyon
+ve ölçekleme olanakları sunan altyapı hizmetleri sağlar.</p>
+<p>Örnekler:</p>
+<ul>
+<li>Amazon Web Services (AWS)</li>
+<li>Microsoft Azure</li>
+<li>Google Cloud</li>
+<li>DigitalOcean</li>
+<li>Akamai Connected Cloud (Linode)</li>
+<li>Hetzner Cloud</li>
+<li>OVHcloud</li>
+</ul>
+<p>Bu şirketlerin ürün kapsamları birbirinden farklıdır. Bazıları geniş
+yönetilen hizmet portföyleri sunarken bazıları sanal sunucu, depolama ve
+ağ hizmetlerine odaklanır.</p>
+<p>Bulut altyapısının önemli özelliklerinden biri, kaynakların yazılım
+aracılığıyla yönetilebilmesidir. Bir sunucu oluşturma, silme veya
+yapılandırma işlemi API üzerinden gerçekleştirilebilir. Bu yaklaşım
+otomasyon açısından yararlıdır.</p>
+<p>Ancak otomasyon imkânının bulunması, hizmetin kendiliğinden güvenli
+veya yüksek erişilebilir olduğu anlamına gelmez.</p>
+<h3 id="23-fiziksel-sunucu-sağlayıcıları">2.3. Fiziksel sunucu
+sağlayıcıları</h3>
+<p>Bazı sağlayıcılar müşterilerine doğrudan fiziksel sunucu kiralar. Bu
+hizmet genellikle <em>dedicated server</em> olarak adlandırılır.</p>
+<p>Fiziksel sunucularda donanım kaynakları çoğunlukla tek müşteriye
+tahsis edilir. Bu yaklaşım kaynak paylaşımını azaltabilir, donanım
+üzerinde daha fazla kontrol sağlayabilir ve belirli iş yüklerinde
+öngörülebilir performans sunabilir.</p>
+<p>Ancak fiziksel sunucunun arızalanması durumunda donanım değişimi
+gerekebilir. Bu nedenle yalnızca işlemci ve bellek özelliklerine değil,
+donanım arızası müdahale süreçlerine de bakılmalıdır.</p>
+<h3 id="24-yönetilen-ve-yönetilmeyen-hizmetler">2.4. Yönetilen ve
+yönetilmeyen hizmetler</h3>
+<p><strong>Yönetilmeyen hizmette (unmanaged)</strong> sağlayıcı
+genellikle altyapıyı sunar; işletim sisteminin yapılandırılması ve
+yönetimi müşterinin sorumluluğundadır.</p>
+<p><strong>Yönetilen hizmette (managed)</strong> sağlayıcı belirli
+yönetim görevlerini üstlenir.</p>
+<p>Ancak <em>managed</em> ifadesi standart bir hizmet kapsamı belirtmez.
+Bir sağlayıcı yalnızca işletim sistemi güncellemelerini yönetirken başka
+biri uygulama sunucusu, izleme ve yedekleme işlemlerini de
+üstlenebilir.</p>
+<p><strong>Sağlayıcı tam olarak hangi işlemleri bizim adımıza
+gerçekleştiriyor?</strong></p>
+<p>Debian 13 üzerinde Django çalıştıracağımız yönetilmeyen bir sunucuda
+tipik sorumluluklar:</p>
+<table>
+<thead>
+<tr>
+<th>İşlem</th>
+<th>Yönetilmeyen VPS'te tipik sorumluluk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiziksel donanımın çalışması</td>
+<td>Sağlayıcı</td>
+</tr>
+<tr>
+<td>Sanallaştırma altyapısı</td>
+<td>Sağlayıcı</td>
+</tr>
+<tr>
+<td>Debian güvenlik güncellemeleri</td>
+<td>Müşteri</td>
+</tr>
+<tr>
+<td>SSH güvenliği</td>
+<td>Müşteri</td>
+</tr>
+<tr>
+<td>Güvenlik duvarı yapılandırması</td>
+<td>Müşteri</td>
+</tr>
+<tr>
+<td>Django uygulamasının güvenliği</td>
+<td>Müşteri</td>
+</tr>
+<tr>
+<td>Veritabanı yapılandırması</td>
+<td>Müşteri</td>
+</tr>
+<tr>
+<td>Uygulama yedekleri</td>
+<td>Sözleşmeye bağlı; ayrıca müşteri sorumluluğu olarak planlanmalı</td>
+</tr>
+</tbody>
+</table>
+<p>Bu tablo tipik bir örnektir. Gerçek sorumluluklar sağlayıcının
+sözleşmesine göre değişebilir.</p>
+<hr/>
+<h2 id="3-altyapı-ve-veri-merkezi">3. Altyapı ve veri merkezi</h2>
+<p>Bir sunucu sağlayıcısının hizmet kalitesi, sunucuların bulunduğu
+fiziksel altyapıyla yakından ilişkilidir.</p>
+<p>Veri merkezi; sunucuların, ağ cihazlarının, depolama sistemlerinin ve
+bunları destekleyen enerji ve soğutma altyapısının bulunduğu tesistir.
+Ancak modern görünmesi tek başına kesintisiz hizmet garantisi
+değildir.</p>
+<h3 id="31-veri-merkezi-konumu">3.1. Veri merkezi konumu</h3>
+<p>Sunucunun bulunduğu ülke ve şehir şu açılardan önemlidir:</p>
+<ul>
+<li>Kullanıcılarla arasındaki ağ gecikmesi</li>
+<li>Veri yerleşimi gereksinimleri</li>
+<li>Hukuki ve sözleşmesel yükümlülükler</li>
+<li>Bölgesel altyapı riskleri</li>
+<li>Sağlayıcının hizmet kapsamı</li>
+</ul>
+<p>Kullanıcılarının çoğu Türkiye'de bulunan bir Django uygulaması için
+Frankfurt veya İstanbul'daki veri merkezleri değerlendirilebilir. Ancak
+hangisinin daha iyi olduğunu yalnızca coğrafi mesafeye bakarak
+belirleyemeyiz. İnternet yönlendirmesi ve ağlar arası bağlantılar da
+gecikmeyi etkiler.</p>
+<h3 id="32-ağ-bağlantıları-ve-operatör-çeşitliliği">3.2. Ağ bağlantıları
+ve operatör çeşitliliği</h3>
+<p>Veri merkezleri internete farklı ağ operatörleri üzerinden
+bağlanabilir. Birden fazla operatörle bağlantı kurulması, belirli ağ
+arızalarına karşı dayanıklılığı artırabilir.</p>
+<p>Ancak yalnızca operatör sayısı değil, şu konular da
+değerlendirilmelidir:</p>
+<ul>
+<li>Ağ yollarının gerçekten bağımsız olup olmadığı</li>
+<li>Trafiğin nasıl yönlendirildiği</li>
+<li>Kapasite sınırları</li>
+<li>Bakım sırasında bağlantı sürekliliği</li>
+<li>DDoS korumasının kapsamı</li>
+</ul>
+<p>İki ayrı bağlantı aynı fiziksel güzergâhtan geçiyorsa tek bir kablo
+arızası her ikisini de etkileyebilir. Bu, <strong>ortak hata
+noktası</strong> örneğidir.</p>
+<h3 id="33-enerji-ve-soğutma-yedekliliği">3.3. Enerji ve soğutma
+yedekliliği</h3>
+<p>Veri merkezlerinde enerji sürekliliği için UPS, jeneratör, yedek güç
+dağıtım hatları ve yedekli soğutma sistemleri kullanılabilir.</p>
+<p>Ancak bunların bulunması, tüm sistemin her koşulda kesintisiz
+çalışacağını garanti etmez. Yedek güç sisteminin düzenli test edilmemesi
+veya iki hattın aynı kritik bileşene bağımlı olması risk
+oluşturabilir.</p>
+<h3 id="34-veri-merkezi-sınıflandırmaları">3.4. Veri merkezi
+sınıflandırmaları</h3>
+<p>Veri merkezleri hakkında araştırma yaparken <em>Tier III</em> veya
+<em>Tier IV</em> gibi ifadelerle karşılaşabiliriz.</p>
+<p>Sağlayıcının kullandığı ifadenin gerçek bir sertifikaya mı yoksa
+kendi tanımlamasına mı dayandığı kontrol edilmelidir. Veri merkezinin
+belirli bir standarda uygun olması, üzerindeki her sanal sunucunun aynı
+düzeyde erişilebilirlik garantisine sahip olduğu anlamına gelmez.</p>
+<p><strong>Önemli ayrıntı:</strong> Fiziksel tesisin dayanıklılığı ile
+uygulamanın erişilebilirliği farklı konulardır.</p>
+<hr/>
+<h2 id="4-performans-ve-kaynak-garantileri">4. Performans ve kaynak
+garantileri</h2>
+<p>Önceki bölümde CPU, RAM, disk ve ağ kaynaklarını inceledik. Şimdi bu
+bilgileri sağlayıcı seçimine uygulayalım.</p>
+<h3 id="41-cpu-kaynaklarının-paylaşımı">4.1. CPU kaynaklarının
+paylaşımı</h3>
+<p>Bir sağlayıcı 4 vCPU sunabilir. Ancak fiziksel işlemci modeli,
+paylaşımlı veya ayrılmış CPU politikası, sürekli kullanım sınırları, CPU
+kota mekanizmaları ve işlemci nesli açıklanmıyorsa gerçek performansı
+değerlendirmek zordur.</p>
+<p>Örneğin bir Django uygulaması arka planda sürekli görsel işleme
+gerçekleştiriyorsa, kısa süreli yüksek CPU kullanımına izin veren ancak
+uzun süreli kullanımı sınırlandıran bir paket uygun olmayabilir.</p>
+<h3 id="42-disk-performansı-garantileri">4.2. Disk performansı
+garantileri</h3>
+<p>“NVMe SSD” ifadesi tek başına yeterli değildir. Şunları
+araştırmalıyız:</p>
+<ul>
+<li>IOPS sınırı</li>
+<li>Okuma ve yazma gecikmesi</li>
+<li>Sıralı aktarım kapasitesi</li>
+<li>Paylaşımlı depolama politikası</li>
+<li>Performansın yoğun saatlerde değişip değişmediği</li>
+</ul>
+<p>Özellikle veritabanı ağırlıklı Django uygulamalarında disk gecikmesi
+önemli olabilir.</p>
+<h3 id="43-ağ-kapasitesi">4.3. Ağ kapasitesi</h3>
+<p>1 Gbit/s bağlantı, her zaman bu hızın tamamını kullanabileceğimiz
+anlamına gelmez. Port hızı 1 Gbit/s olabilir; sağlayıcı trafik
+sınırlaması uygulayabilir; bağlantı başka müşterilerle paylaşılabilir;
+belirli trafik türleri farklı politikalara tabi olabilir.</p>
+<p>Port hızı ile garanti edilen aktarım kapasitesini birbirinden
+ayırmalıyız.</p>
+<h3 id="44-kaynak-artırma-ve-azaltma">4.4. Kaynak artırma ve
+azaltma</h3>
+<p>Başlangıçta 2 vCPU ve 4 GB RAM yeterli olabilir. Ancak uygulama
+büyüdüğünde şu sorular önem kazanır:</p>
+<ol type="1">
+<li>CPU ve RAM artırımı için sunucunun kapatılması gerekiyor mu?</li>
+<li>Disk büyütüldükten sonra küçültülebiliyor mu?</li>
+<li>Daha büyük pakete geçiş aynı sunucu üzerinde mi gerçekleşiyor?</li>
+<li>IP adresi değişiyor mu?</li>
+<li>İşlem sırasında veri kaybı riski bulunuyor mu?</li>
+</ol>
+<p><strong>Önemli:</strong> Bazı sağlayıcılarda disk kapasitesini
+artırmak kolayken azaltmak desteklenmeyebilir. Yalnızca büyümeyi değil,
+küçülmeyi de düşünmeliyiz.</p>
+<hr/>
+<h2 id="5-güvenilirlik-ve-erişilebilirlik">5. Güvenilirlik ve
+erişilebilirlik</h2>
+<p>Güçlü donanım, kesintisiz çalışmayı garanti etmez. Erişilebilirlik,
+kullanıcıların hizmete ihtiyaç duyduklarında ulaşabilmesiyle
+ilgilidir.</p>
+<h3 id="51-uptime-nedir">5.1. Uptime nedir?</h3>
+<p><em>Uptime</em>, bir sistemin çalışır durumda bulunduğu süreyi ifade
+eder. Sağlayıcılar erişilebilirlik hedeflerini genellikle yüzde olarak
+belirtir.</p>
+<p>30 günlük bir ayda toplam süre 30 × 24 × 60 = 43.200 dakikadır. %99,9
+erişilebilirlikte teorik kesinti payı 43.200 × 0,001 = <strong>43,2
+dakika</strong> olur.</p>
+<table>
+<thead>
+<tr>
+<th>Erişilebilirlik</th>
+<th style="text-align: right;">30 günlük ayda yaklaşık kesinti payı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>%99</td>
+<td style="text-align: right;">7 saat 12 dakika</td>
+</tr>
+<tr>
+<td>%99,9</td>
+<td style="text-align: right;">43 dakika 12 saniye</td>
+</tr>
+<tr>
+<td>%99,95</td>
+<td style="text-align: right;">21 dakika 36 saniye</td>
+</tr>
+<tr>
+<td>%99,99</td>
+<td style="text-align: right;">4 dakika 19 saniye</td>
+</tr>
+</tbody>
+</table>
+<p>Bu değerler matematiksel karşılıklardır. Gerçek SLA sözleşmeleri
+farklı ölçüm yöntemleri ve istisnalar içerebilir.</p>
+<h3 id="52-sla-nedir">5.2. SLA nedir?</h3>
+<p>SLA (Service Level Agreement), hizmet sağlayıcısı ile müşteri
+arasında belirli hizmet düzeylerini tanımlayan sözleşmedir.</p>
+<p>Bir SLA erişilebilirlik hedefi, ölçüm yöntemi, planlı bakım
+istisnaları, hizmet kredisi koşulları, başvuru süreleri ve kapsam dışı
+olayları içerebilir.</p>
+<p><strong>%99,9 SLA, sağlayıcının hiçbir zaman daha uzun kesinti
+yaşamayacağı anlamına gelmez.</strong> Hedef karşılanmazsa çoğu zaman
+belirli hizmet kredileri uygulanır. Bu kredi, uygulamanın kesinti
+nedeniyle uğradığı ticari zararı karşılamayabilir.</p>
+<h3 id="53-sla-ile-gerçek-erişilebilirlik-arasındaki-fark">5.3. SLA ile
+gerçek erişilebilirlik arasındaki fark</h3>
+<p>Bir sağlayıcı altyapı düzeyinde yüksek erişilebilirlik sunabilir.
+Ancak Django uygulaması yanlış yapılandırma nedeniyle çalışmıyorsa
+sağlayıcının SLA'sı bu sorunu kapsamayabilir.</p>
+<p>Örneğin Nginx yanlış yapılandırılmış, PostgreSQL durmuş, disk dolmuş,
+Django hata veriyor veya güvenlik duvarı gerekli bağlantıları engelliyor
+olabilir.</p>
+<p>Altyapı erişilebilirliği ile uygulama erişilebilirliği farklı
+ölçülmelidir.</p>
+<h3 id="54-tek-hata-noktası">5.4. Tek hata noktası</h3>
+<p><em>Single Point of Failure (SPOF)</em>, arızalanması durumunda bütün
+hizmeti etkileyebilecek tek bileşendir.</p>
+<p>Yalnızca bir VPS üzerinde çalışan Django uygulamasında bu VPS önemli
+bir tek hata noktasıdır. Veri merkezinde yedekli enerji sistemleri
+bulunması, tek VPS'in her türlü arızaya karşı dayanıklı olduğu anlamına
+gelmez.</p>
+<p>Uygulamanın ihtiyaç duyduğu erişilebilirlik düzeyine göre mimari
+tasarlanmalıdır.</p>
+<hr/>
+<h2 id="6-güvenlik-ve-sorumluluklar">6. Güvenlik ve sorumluluklar</h2>
+<p>Sağlayıcının güvenlik önlemleri önemlidir. Ancak müşterinin güvenlik
+sorumluluklarını ortadan kaldırmaz.</p>
+<h3 id="61-paylaşılan-sorumluluk-modeli">6.1. Paylaşılan sorumluluk
+modeli</h3>
+<p><em>Shared Responsibility Model</em>, altyapı sağlayıcısı ile
+müşterinin güvenlik sorumluluklarının paylaşılmasını ifade eder.</p>
+<p>Yönetilmeyen bir VPS'te sağlayıcı genellikle fiziksel altyapıdan ve
+sanallaştırma platformundan sorumludur. Müşteri ise çoğunlukla işletim
+sistemi güncellemeleri, kullanıcı hesapları, SSH, güvenlik duvarı,
+uygulama güvenliği, veritabanı erişimleri ve gizli anahtarların
+korunmasından sorumludur.</p>
+<p>Kesin sınırlar hizmet sözleşmesinde belirtilir.</p>
+<h3 id="62-sağlayıcı-hesabının-güvenliği">6.2. Sağlayıcı hesabının
+güvenliği</h3>
+<p>Sunucu güvenliği yalnızca Debian üzerinde alınan önlemlerden oluşmaz.
+Sağlayıcının yönetim paneli de kritik bir güvenlik alanıdır.</p>
+<p>Bu panel üzerinden sunucu silinebilir, yeniden kurulabilir, snapshot
+oluşturulabilir, kurtarma konsoluna erişilebilir, ağ yapılandırması
+değiştirilebilir ve API anahtarları oluşturulabilir.</p>
+<p>Sağlayıcı seçerken şunları araştırmalıyız:</p>
+<ul>
+<li>Çok faktörlü kimlik doğrulama (MFA)</li>
+<li>Donanımsal güvenlik anahtarı desteği</li>
+<li>Ayrı kullanıcı hesapları</li>
+<li>Rol tabanlı erişim kontrolü</li>
+<li>API anahtarı yetki sınırları</li>
+<li>İşlem ve oturum kayıtları</li>
+</ul>
+<p><strong>Önemli:</strong> Bir ekipte herkesin aynı yönetici hesabını
+kullanması, işlemlerin kimin tarafından gerçekleştirildiğinin
+anlaşılmasını zorlaştırır.</p>
+<h3 id="63-ddos-koruması">6.3. DDoS koruması</h3>
+<p>DDoS (Distributed Denial of Service), bir hizmetin yoğun veya kötü
+niyetli trafik nedeniyle erişilemez hâle gelmesine yol açabilen saldırı
+türüdür.</p>
+<p>Bazı sağlayıcılar altyapı düzeyinde koruma sunar. Ancak ağ
+katmanındaki saldırılar kapsanırken HTTP uygulama katmanındaki
+saldırılar kapsam dışında kalabilir; belirli eşikler uygulanabilir veya
+koruma sırasında bağlantılar sınırlandırılabilir.</p>
+<p>Yalnızca “DDoS korumalı” ifadesine güvenmeyin. Korumanın hangi
+katmanlarda ve hangi koşullarda sunulduğunu araştırın.</p>
+<h3 id="64-veri-yerleşimi-ve-mevzuat">6.4. Veri yerleşimi ve
+mevzuat</h3>
+<p>Sunucunun bulunduğu ülke, kişisel verilerin işlenmesi açısından
+önemli olabilir.</p>
+<p>Türkiye'deki projelerde 6698 sayılı Kişisel Verilerin Korunması
+Kanunu (KVKK) kapsamında yükümlülükler doğabilir. Avrupa Birliği'ndeki
+kişisel veriler açısından GDPR da gündeme gelebilir.</p>
+<p>Yalnızca veri merkezinin ülkesini bilmek yeterli değildir:</p>
+<ul>
+<li>Yedekler hangi ülkede saklanıyor?</li>
+<li>Teknik destek personeli verilere hangi ülkelerden erişebiliyor?</li>
+<li>Alt işleyenler kimler?</li>
+<li>Veri işleme sözleşmesi sunuluyor mu?</li>
+<li>Veri aktarımı hangi hukuki mekanizmaya dayanıyor?</li>
+</ul>
+<p><strong>Dikkat:</strong> Veri merkezi konumu tek başına mevzuata
+uygunluk sağlamaz. Hukuki gereksinimler projenin veri işleme
+faaliyetlerine göre ayrıca değerlendirilmelidir.</p>
+<hr/>
+<h2 id="7-teknik-destek-ve-kurtarma-olanakları">7. Teknik destek ve
+kurtarma olanakları</h2>
+<p>Bir sağlayıcının gerçek hizmet kalitesi çoğu zaman sorun yaşandığında
+anlaşılır. Yanlış SSH yapılandırması nedeniyle erişim kaybedildiğinde
+kurtarma araçları kritik önem kazanır.</p>
+<h3 id="71-web-konsolu">7.1. Web konsolu</h3>
+<p>Bazı sağlayıcılar sanal makinenin konsoluna tarayıcı üzerinden erişim
+sunar. Bu konsol normal SSH bağlantısından farklı bir erişim yöntemi
+sağlayabilir.</p>
+<p>Güvenlik duvarı SSH bağlantısını engellediğinde konsol üzerinden
+yapılandırmayı düzeltmek mümkün olabilir. Ancak kullanılabilirliği
+sağlayıcıya ve sanallaştırma altyapısına bağlıdır.</p>
+<h3 id="72-rescue-mode">7.2. Rescue mode</h3>
+<p><em>Rescue mode</em>, sunucunun normal işletim sisteminden bağımsız
+bir kurtarma ortamında başlatılmasını sağlayabilen özelliktir.</p>
+<p>Bu ortamda disk bölümleri incelenebilir, dosya sistemi sorunları
+araştırılabilir, yapılandırma dosyaları düzeltilebilir ve veriler
+kurtarılabilir.</p>
+<p><strong>Dikkat:</strong> Yanlış disk veya dosya sistemi işlemleri
+veri kaybına neden olabilir.</p>
+<h3 id="73-snapshot-ve-otomatik-yedekleme">7.3. Snapshot ve otomatik
+yedekleme</h3>
+<p><strong>Snapshot:</strong> Belirli bir andaki disk durumunu temsil
+eder.</p>
+<p><strong>Otomatik yedekleme:</strong> Belirli aralıklarla sağlayıcı
+tarafından oluşturulan yedeklerdir.</p>
+<p><strong>Bağımsız yedekleme:</strong> Verilerin farklı bir güvenlik
+alanında saklandığı, sağlayıcıdan bağımsız olarak geri yüklenebilen
+yedekleme yaklaşımıdır.</p>
+<p>Şunları sorun:</p>
+<ol type="1">
+<li>Yedekler ne sıklıkla oluşturuluyor?</li>
+<li>Kaç gün saklanıyor?</li>
+<li>Aynı veri merkezinde mi tutuluyor?</li>
+<li>Silinen sunucunun yedekleri korunuyor mu?</li>
+<li>Yedekler başka sağlayıcıya taşınabiliyor mu?</li>
+<li>Geri yükleme işlemi test edilebiliyor mu?</li>
+</ol>
+<p><strong>Önemli:</strong> Yedekleme hizmetinin bulunması, geri
+yüklemenin başarılı olacağını tek başına garanti etmez.</p>
+<h3 id="74-destek-yanıt-süresi-ve-çözüm-süresi">7.4. Destek yanıt süresi
+ve çözüm süresi</h3>
+<p><strong>İlk yanıt süresi ile sorunun çözülme süresi aynı şey
+değildir.</strong> Destek talebine 15 dakika içinde yanıt verilmesi,
+sorunun 15 dakika içinde çözüleceği anlamına gelmez.</p>
+<p>İlk yanıt süresi, müdahale kapsamı, destek saatleri, kritik olay
+öncelikleri ve çözüm sorumluluğu ayrı ayrı incelenmelidir.</p>
+<hr/>
+<h2 id="8-fiyatlandırma-ve-sözleşmeler">8. Fiyatlandırma ve
+sözleşmeler</h2>
+<p>Yalnızca aylık paket ücretine bakmak yanıltıcı olabilir. Gerçek
+maliyet ek hizmetlere ve fiyatlandırma politikalarına bağlıdır.</p>
+<h3 id="81-toplam-sahip-olma-maliyeti">8.1. Toplam sahip olma
+maliyeti</h3>
+<p><em>Total Cost of Ownership (TCO)</em>, hizmetin toplam kullanım
+maliyetidir.</p>
+<p>Bir VPS için sunucu ücreti, ek disk, yedekleme, IPv4, trafik aşımı,
+yönetilen destek, lisans, izleme ve veri çıkış ücretleri hesaba
+katılabilir.</p>
+<p>Örneğin aylık 10 avro olan bir sunucuya 3 avro yedekleme ve 2 avro ek
+hizmet eklendiğinde toplam maliyet 15 avroya ulaşır. <strong>Bu örnek
+varsayımsaldır.</strong></p>
+<h3 id="82-saatlik-ve-aylık-ücretlendirme">8.2. Saatlik ve aylık
+ücretlendirme</h3>
+<p>Bazı sağlayıcılar kaynakları saatlik ücretlendirir.</p>
+<p><strong>Sunucunun kapatılması, her sağlayıcıda ücretlendirmenin
+tamamen durduğu anlamına gelmez.</strong> Disk, IP adresi veya ayrılmış
+kaynaklar ücretlendirilmeye devam edebilir.</p>
+<p>Durdurma, kapatma, silme ve kaynak serbest bırakma işlemlerinin
+faturalandırma açısından ne anlama geldiği öğrenilmelidir.</p>
+<h3 id="83-trafik-ücretleri">8.3. Trafik ücretleri</h3>
+<p>Özellikle büyük bulut platformlarında veri aktarım ücretleri toplam
+maliyetin önemli bölümünü oluşturabilir.</p>
+<p>Gelen trafik ücretsiz olabilir, giden trafik ücretlendirilebilir,
+bölgeler arası aktarım ayrı ücretlendirilebilir veya yedeklerin
+indirilmesi ek maliyet oluşturabilir.</p>
+<p>Bu nedenle yalnızca sunucu ücretini karşılaştırmak yeterli
+değildir.</p>
+<h3 id="84-yenileme-ve-iptal-koşulları">8.4. Yenileme ve iptal
+koşulları</h3>
+<p>Başlangıç fiyatı ile yenileme fiyatı farklı olabilir. Ön ödeme, iade,
+iptal, veri silme, fatura para birimi ve vergiler de
+değerlendirilmelidir.</p>
+<p><strong>Önemli:</strong> Sunucu silinmeden önce verilerin dışarı
+aktarılması ve yedeklerin doğrulanması gerekir. Silme işlemi bazı
+sağlayıcılarda geri alınamaz.</p>
+<hr/>
+<h2 id="9-sağlayıcıları-karşılaştırma">9. Sağlayıcıları
+karşılaştırma</h2>
+<p>Amaç bir şirketi diğerinden üstün ilan etmek değil, hizmet
+modellerinin hangi ihtiyaçlara uygun olabileceğini anlamaktır.</p>
+<h3 id="91-hetzner">9.1. Hetzner</h3>
+<p>Hetzner, bulut sunucuları ve fiziksel sunucu hizmetleriyle
+değerlendirilebilecek sağlayıcılardan biridir. Kendi Debian sunucusunu
+yönetmek isteyen kullanıcılar için bulut sunucu seçenekleri
+incelenebilir.</p>
+<p>CPU paylaşım modeli, veri merkezi konumu, depolama özellikleri,
+yedekleme seçenekleri ve destek kapsamı ayrıca değerlendirilmelidir.</p>
+<h3 id="92-ovhcloud">9.2. OVHcloud</h3>
+<p>OVHcloud; VPS, fiziksel sunucu ve çeşitli bulut altyapısı hizmetleri
+sunan sağlayıcılardan biridir. Farklı sunucu türlerini değerlendirmek
+isteyen kullanıcılar için incelenebilir.</p>
+<p>Hizmet kategorilerinin destek, yedekleme ve kurtarma özellikleri aynı
+olmayabilir.</p>
+<h3 id="93-digitalocean">9.3. DigitalOcean</h3>
+<p>DigitalOcean, geliştirici odaklı bulut altyapısı hizmetleriyle
+bilinir. Sanal sunucu, depolama ve çeşitli yönetilen hizmet seçenekleri
+değerlendirilebilir.</p>
+<p>API ve otomasyon olanakları uygulama dağıtım süreçleri açısından
+yararlı olabilir. Ancak ek hizmetlerin toplam maliyeti ayrıca
+hesaplanmalıdır.</p>
+<h3 id="94-akamai-connected-cloud-linode">9.4. Akamai Connected Cloud
+(Linode)</h3>
+<p>Linode adıyla tanınan bulut altyapısı hizmetleri, Akamai Connected
+Cloud kapsamında sunulmaktadır. Sanal sunucu, ağ ve depolama hizmetleri
+değerlendirilebilir.</p>
+<p>Güncel ürün adları, bölgeler ve hizmet koşulları resmî belgelerinden
+kontrol edilmelidir.</p>
+<h3 id="95-amazon-web-services">9.5. Amazon Web Services</h3>
+<p>AWS geniş kapsamlı bulut altyapısı ve yönetilen hizmetler sunar. EC2
+gibi hizmetlerle sanal sunucular oluşturulabilir.</p>
+<p>İşlem kapasitesi, depolama, ağ trafiği, IP adresleri, yedekleme ve
+izleme gibi kalemler ayrı ücretlendirilebilir. Küçük bir Django projesi
+için bile toplam maliyetin önceden hesaplanması önemlidir.</p>
+<h3 id="96-sağlayıcı-karşılaştırmasında-dikkat-edilmesi-gerekenler">9.6.
+Sağlayıcı karşılaştırmasında dikkat edilmesi gerekenler</h3>
+<p>Ürünler ve fiyatlar zamanla değişebilir. Eski karşılaştırma
+tablolarına dayanarak karar verilmemelidir.</p>
+<p>Her sağlayıcının güncel teknik belgeleri, hizmet koşulları, SLA
+açıklamaları, fiyatlandırma sayfaları ve durum/kesinti kayıtları
+incelenmelidir.</p>
+<hr/>
+<h2 id="10-sağlayıcı-seçimi-için-uygulamalı-karar-yöntemi">10. Sağlayıcı
+seçimi için uygulamalı karar yöntemi</h2>
+<h3 id="101-önce-ihtiyaçları-belirleyin">10.1. Önce ihtiyaçları
+belirleyin</h3>
+<p>Başlangıç aşamasındaki bir Django projesi için örnek
+gereksinimler:</p>
+<ul>
+<li>Debian 13 desteği</li>
+<li>SSH üzerinden yönetim</li>
+<li>Genel IP erişimi</li>
+<li>En az 2 vCPU</li>
+<li>En az 4 GB RAM</li>
+<li>SSD depolama</li>
+<li>Kurtarma konsolu</li>
+<li>Yedekleme olanağı</li>
+</ul>
+<p><strong>Bu değerler örnektir.</strong> Her Django uygulaması için
+yeterli veya gerekli oldukları varsayılmamalıdır.</p>
+<h3 id="102-zorunlu-koşulları-ayırın">10.2. Zorunlu koşulları
+ayırın</h3>
+<p>Belirli veri merkezi bölgesi, SSH erişimi, kurtarma konsolu, işletim
+sistemi desteği veya bütçe sınırı zorunlu olabilir.</p>
+<p>Zorunlu koşulları karşılamayan sağlayıcılar, diğer özellikleri güçlü
+olsa bile elenebilir.</p>
+<h3 id="103-ağırlıklı-değerlendirme-tablosu-oluşturun">10.3. Ağırlıklı
+değerlendirme tablosu oluşturun</h3>
+<table>
+<thead>
+<tr>
+<th>Ölçüt</th>
+<th style="text-align: right;">Ağırlık</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teknik yeterlilik</td>
+<td style="text-align: right;">%25</td>
+</tr>
+<tr>
+<td>Güvenilirlik</td>
+<td style="text-align: right;">%25</td>
+</tr>
+<tr>
+<td>Güvenlik</td>
+<td style="text-align: right;">%15</td>
+</tr>
+<tr>
+<td>Kurtarma ve destek</td>
+<td style="text-align: right;">%15</td>
+</tr>
+<tr>
+<td>Maliyet</td>
+<td style="text-align: right;">%15</td>
+</tr>
+<tr>
+<td>Veri taşınabilirliği</td>
+<td style="text-align: right;">%5</td>
+</tr>
+<tr>
+<td><strong>Toplam</strong></td>
+<td style="text-align: right;"><strong>%100</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Her sağlayıcıyı 1 ile 5 arasında puanlayabiliriz.</p>
+<p><strong>Toplam puan = Σ (ölçüt puanı × ölçüt ağırlığı)</strong></p>
+<p>Örneğin teknik yeterlilikten 4 puan alan sağlayıcının katkısı: 4 ×
+0,25 = 1,00 olur.</p>
+<p>Bu yöntem doğru kararı garanti etmez; değerlendirmeyi daha tutarlı ve
+açıklanabilir hâle getirir.</p>
+<h3 id="104-deneme-sunucusu-oluşturun">10.4. Deneme sunucusu
+oluşturun</h3>
+<p>Mümkünse kısa süreli deneme sunucusu oluşturun:</p>
+<ol type="1">
+<li>İşletim sistemi kurulumunu kontrol edin.</li>
+<li>SSH erişimini test edin.</li>
+<li>Konsol ve kurtarma seçeneklerini inceleyin.</li>
+<li>CPU ve bellek davranışını gözlemleyin.</li>
+<li>Disk performansını değerlendirin.</li>
+<li>Hedef kullanıcı ağlarından gecikme ölçün.</li>
+<li>Yedekleme ve geri yükleme olanaklarını araştırın.</li>
+</ol>
+<p>Performans testleri hizmet koşullarına uygun yapılmalıdır. Bazı
+sağlayıcılar yoğun kaynak kullanımını sınırlandırabilir.</p>
+<h3 id="105-çıkış-stratejisini-hazırlayın">10.5. Çıkış stratejisini
+hazırlayın</h3>
+<ul>
+<li>Veritabanı dışarı aktarılabiliyor mu?</li>
+<li>Dosyalar bağımsız biçimde yedeklenebiliyor mu?</li>
+<li>DNS kayıtları başka sağlayıcıya taşınabiliyor mu?</li>
+<li>Uygulama sağlayıcının özel hizmetlerine bağımlı mı?</li>
+<li>Yedekler başka ortamda geri yüklenebiliyor mu?</li>
+</ul>
+<p>Bu sorular <em>vendor lock-in</em> olarak bilinen sağlayıcı
+bağımlılığı riskini değerlendirmemize yardımcı olur.</p>
+<p><strong>Önemli:</strong> Sağlayıcı değiştirebilmek yalnızca verileri
+indirebilmek değildir. Uygulamayı başka altyapıda yeniden
+çalıştırabilmek de gerekir.</p>
+<hr/>
+<h2 id="11-sunucu-sağlayıcısı-seçimi-kontrol-listesi">11. Sunucu
+sağlayıcısı seçimi kontrol listesi</h2>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hizmet modeli</td>
+<td>Yönetilen ve yönetilmeyen hizmet kapsamı açık mı?</td>
+</tr>
+<tr>
+<td>Altyapı</td>
+<td>Veri merkezi konumu ve altyapı bilgileri belirtiliyor mu?</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Kaynak paylaşımı ve kullanım sınırları açıklanıyor mu?</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Bellek kapasitesi ve yükseltme seçenekleri uygun mu?</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>Performans ve kapasite sınırları belirtiliyor mu?</td>
+</tr>
+<tr>
+<td>Ağ</td>
+<td>Trafik kotası ve bağlantı koşulları açık mı?</td>
+</tr>
+<tr>
+<td>Güvenlik</td>
+<td>MFA ve hesap yetkilendirme seçenekleri bulunuyor mu?</td>
+</tr>
+<tr>
+<td>Kurtarma</td>
+<td>Web konsolu veya rescue mode mevcut mu?</td>
+</tr>
+<tr>
+<td>Yedekleme</td>
+<td>Yedeklerin saklama ve geri yükleme koşulları açık mı?</td>
+</tr>
+<tr>
+<td>SLA</td>
+<td>Erişilebilirlik hedefi ve istisnalar belirtiliyor mu?</td>
+</tr>
+<tr>
+<td>Destek</td>
+<td>İlk yanıt ve müdahale kapsamı açıklanıyor mu?</td>
+</tr>
+<tr>
+<td>Maliyet</td>
+<td>Ek hizmetler ve trafik ücretleri hesaplandı mı?</td>
+</tr>
+<tr>
+<td>Ölçekleme</td>
+<td>Kaynak artırma ve azaltma koşulları uygun mu?</td>
+</tr>
+<tr>
+<td>Taşınabilirlik</td>
+<td>Veriler başka sağlayıcıya taşınabiliyor mu?</td>
+</tr>
+<tr>
+<td>Sözleşme</td>
+<td>İptal, veri silme ve iade koşulları incelendi mi?</td>
+</tr>
+</tbody>
+</table>
+<p>Bu kontrollerin amacı bütün sağlayıcılardan aynı özellikleri beklemek
+değildir. Amaç, seçilen hizmetin avantajlarını, sınırlamalarını ve
+risklerini önceden bilmektir.</p>
+<hr/>
+<h2 id="12-bölüm-özeti">12. Bölüm özeti</h2>
+<ol type="1">
+<li><strong>Sunucu özellikleri ile sağlayıcının hizmet kalitesi farklı
+kavramlardır.</strong></li>
+<li><strong>Yönetilen ve yönetilmeyen hizmetlerde sorumluluklar
+değişir.</strong></li>
+<li><strong>Veri merkezi dayanıklılığı, tek bir sunucunun kesintisiz
+çalışacağını garanti etmez.</strong></li>
+<li><strong>SLA hedefleri ile gerçek uygulama erişilebilirliği
+birbirinden ayrılmalıdır.</strong></li>
+<li><strong>Sağlayıcının yönetim paneli ayrı bir güvenlik
+alanıdır.</strong></li>
+<li><strong>Kurtarma konsolu ve yedekleme seçenekleri satın almadan önce
+değerlendirilmelidir.</strong></li>
+<li><strong>Toplam maliyet, yalnızca aylık sunucu ücretinden
+oluşmaz.</strong></li>
+<li><strong>Sağlayıcı değiştirme olasılığı başlangıçtan itibaren
+düşünülmelidir.</strong></li>
+<li><strong>Sağlayıcı seçimi ölçülebilir, karşılaştırılabilir ve
+gerekçelendirilebilir olmalıdır.</strong></li>
+</ol>
+<h3 id="sonuç">Sonuç</h3>
+<p>Doğru sunucu sağlayıcısını seçmek, bir şirketin en güçlü veya en ucuz
+paketini satın almak değildir.</p>
+<p><strong>Doğru seçim; uygulamanın ihtiyaçlarını karşılayan, riskleri
+anlaşılmış, maliyeti öngörülebilir ve gerektiğinde terk edilebilir bir
+altyapı hizmeti belirlemektir.</strong></p>
+<p>Bu yaklaşım sayesinde yalnızca bugün çalışan bir sunucu değil,
+gelecekte güvenle yönetilebilecek bir altyapı için de daha sağlam bir
+başlangıç yapmış oluruz.</p>
+<label class="check"><input data-progress="0-2" type="checkbox"/><span>Bu konunun ön koşullarını, uygulamasını ve kabul ölçütünü doğruladım.</span></label><p aria-live="polite" class="status">İşaretleme yalnızca bu tarayıcıda saklanır.</p><nav aria-label="Önceki ve sonraki konu" class="nav-bottom"><a href="../01-hardware-selection/02-cpu-ram-disk-ve-ag-kaynaklari.html">← Önceki konu</a><a href="../01-hardware-selection/04-isletim-sistemi-secimi.html">Sonraki konu →</a></nav><footer class="foot">Debian 13 odaklı bağımsız teknik dokümantasyon. İşlemleri uygulamadan önce sunucu durumunu, resmî belgeleri ve geri dönüş yolunu doğrulayın.</footer></main><nav aria-label="Sayfa içeriği" class="toc"><div class="side-heading">BU SAYFADA</div><a href="#amac">Amaç</a><a href="#onkosul">Ön koşullar</a><a href="#terimler">Terimler</a><a href="#uygulama">Uygulama</a><a href="#dogrulama">Doğrulama</a><a href="#geri">Geri dönüş</a></nav></div><script defer="" src="../assets/app.js"></script><dialog aria-labelledby="term-heading" class="term-dialog" id="term-dialog"><div class="term-dialog-header"><h2 id="term-heading" tabindex="-1">Terim</h2><button aria-label="Sözlüğü kapat" id="term-close" type="button">Kapat ×</button></div><div id="term-description"></div><p class="term-dialog-foot"><a href="#" id="term-all">Sözlüğün tamamını aç</a></p></dialog><script defer="" src="../assets/glossary.js"></script></body></html>
